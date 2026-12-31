@@ -1,0 +1,101 @@
+# 에어득템 — 특가 갱신 + GitHub Pages 배포 워크플로 (초안)
+#
+# 사용 방법
+#   1. GitHub 웹에서 저장소 doowoki1/air-deuktem → Add file → Create new file
+#   2. 파일 경로: .github/workflows/update.yml
+#   3. 이 파일 내용을 그대로 붙여넣고 Commit
+#   4. 저장소 Settings → Pages → Build and deployment → Source: GitHub Actions 선택
+#   5. (나중에) Settings → Secrets and variables → Actions 에 아래 Secrets 등록
+#        MRT_API_KEY            — 마이리얼트립 파트너 API 키 (없으면 수집 건너뜀)
+#        TRIPCOM_ALLIANCE_ID    — 트립닷컴 어필리에이트 allianceid
+#        TRIPCOM_SID            — 트립닷컴 어필리에이트 sid
+#        MRT_AFFILIATE_ID       — 마이리얼트립 마이링크 ID (파라미터 이름 확인 후)
+#      Secrets가 없어도 워크플로는 정상 동작하며, 이때는 예시 데이터 그대로 다시 배포됩니다.
+#
+# 실행 시각 (KST): 07:00 · 12:00 · 18:00 · 22:00  (= UTC 22:00 · 03:00 · 09:00 · 13:00)
+
+name: 특가 갱신 및 배포
+
+on:
+  schedule:
+    - cron: "0 22 * * *"   # 07:00 KST
+    - cron: "0 3 * * *"    # 12:00 KST
+    - cron: "0 9 * * *"    # 18:00 KST
+    - cron: "0 13 * * *"   # 22:00 KST
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 체크아웃
+        uses: actions/checkout@v4
+
+      - name: 파이썬 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 테스트 (표준 라이브러리만 사용)
+        run: python -m unittest discover -s tests -p "test_site.py" -v
+
+      - name: 특가 수집 (키가 없으면 건너뜀)
+        env:
+          MRT_API_KEY: ${{ secrets.MRT_API_KEY }}
+          TRIPCOM_ALLIANCE_ID: ${{ secrets.TRIPCOM_ALLIANCE_ID }}
+          TRIPCOM_SID: ${{ secrets.TRIPCOM_SID }}
+          MRT_AFFILIATE_ID: ${{ secrets.MRT_AFFILIATE_ID }}
+        run: python scripts/collect_flights.py --out data/collected.json
+
+      - name: 정적 사이트 빌드
+        env:
+          TRIPCOM_ALLIANCE_ID: ${{ secrets.TRIPCOM_ALLIANCE_ID }}
+          TRIPCOM_SID: ${{ secrets.TRIPCOM_SID }}
+          MRT_AFFILIATE_ID: ${{ secrets.MRT_AFFILIATE_ID }}
+        run: python scripts/build_site.py
+
+      - name: 변경분 커밋·푸시
+        run: |
+          git config user.name "doowoki1"
+          git config user.email "359757770+doowoki1@users.noreply.github.com"
+          git add index.html privacy.html terms.html sitemap.xml robots.txt data/deals.json
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋 생략"
+          else
+            git commit -m "chore: 특가 갱신 ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
+            git pull --rebase --autostash
+            git push
+          fi
+
+      - name: 배포할 파일만 모으기
+        run: |
+          mkdir -p _site/data
+          cp index.html privacy.html terms.html sitemap.xml robots.txt .nojekyll _site/
+          cp -r assets _site/assets
+          cp data/deals.json _site/data/deals.json
+
+      - name: Pages 설정
+        uses: actions/configure-pages@v5
+
+      - name: 아티팩트 업로드
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Pages 배포
+        id: deployment
+        uses: actions/deploy-pages@v4

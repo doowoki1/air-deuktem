@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>%%TITLE%%</title>
+<meta name="description" content="%%DESC%%">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="%%CANONICAL%%">
+<meta name="theme-color" content="#0B2A5B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="에어득템">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="%%OG_TITLE%%">
+<meta property="og:description" content="%%DESC%%">
+<meta property="og:url" content="%%CANONICAL%%">
+<meta property="og:image" content="%%OG_IMAGE%%">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="%%OG_TITLE%%">
+<meta name="twitter:description" content="%%DESC%%">
+<meta name="twitter:image" content="%%OG_IMAGE%%">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+%%JSONLD%%
+</script>
+</head>
+<body data-data-mode="%%DATA_MODE%%">
+<a class="skip-link" href="#deals">특가 목록으로 바로가기</a>
+
+%%DEMO_BANNER%%
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="./" aria-label="에어득템 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5l7 2.2L12.3 20 21 3Z"/><path d="m10 12.7 4.6-4.4"/></svg>
+      </span>
+      <span class="brand-text">
+        <b>에어득템</b>
+        <small>땡처리·특가 항공권 한눈에</small>
+      </span>
+    </a>
+    <div class="head-right">
+      <a class="sister-link" href="%%SISTER_URL%%" target="_blank" rel="noopener">🛒 득템 홈</a>
+      <span class="update-pill" title="가격 데이터 마지막 갱신 시각">
+        <i class="live-dot" aria-hidden="true"></i>
+        <span class="pill-long">최근 갱신 <time class="num" id="updated-at" datetime="%%UPDATED_ISO%%">%%UPDATED_AT%%</time> KST</span>
+        <span class="pill-short"><time class="num" datetime="%%UPDATED_ISO%%">%%UPDATED_SHORT%%</time> 갱신</span>
+      </span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="hero-kicker"><span class="k-dot"></span>오늘의 땡처리·특가 항공권</p>
+    <h1>가고 싶은 곳,<br class="br-mo"> <em>지금 제일 싼 날</em>로 모아봤어요</h1>
+    <p class="hero-sub">출발지·지역·예산·연차 조건으로 한 번에 좁혀 보세요.<br class="br-mo"> 특가를 누르면 판매처에서 최신 가격을 확인해요.</p>
+
+    <div class="hero-search" role="search">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="도시·국가·항공사 검색 (예: 다낭, 진에어)" aria-label="도시·국가·항공사 검색">
+      <button id="q-clear" class="q-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+
+    <ul class="hero-stats" aria-label="현재 데이터 요약">
+      <li><b class="num" id="stat-count">%%STAT_COUNT%%</b><span>모아둔 특가</span></li>
+      <li><b class="num" id="stat-max-discount">%%STAT_MAX_DISCOUNT%%</b><span>최대 할인율</span></li>
+      <li><b class="num" id="stat-zero-leave">%%STAT_ZERO_LEAVE%%</b><span>연차 0일 일정</span></li>
+    </ul>
+  </div>
+</section>
+
+<main class="wrap main">
+  <section class="presets" aria-label="이런 여행 어때요?">
+    <span class="presets-label">이런 여행 어때요?</span>
+    <div class="preset-row" id="presets">
+      <button type="button" class="preset" data-preset="japan-zero">🟣 일본 · 연차 0일 <span class="cnt" data-cnt="japan-zero">·</span></button>
+      <button type="button" class="preset" data-preset="holiday-zero">🎌 연휴 끼고 · 연차 0일 <span class="cnt" data-cnt="holiday-zero">·</span></button>
+      <button type="button" class="preset" data-preset="sea5-leave2">🌴 동남아 5일 · 연차 2일 이하 <span class="cnt" data-cnt="sea5-leave2">·</span></button>
+      <button type="button" class="preset" data-preset="weekend-short">⚡ 주말 짧게 · 2박 이하 <span class="cnt" data-cnt="weekend-short">·</span></button>
+      <button type="button" class="preset" data-preset="longhaul-leave3">🌍 장거리 · 연차 3일 이하 <span class="cnt" data-cnt="longhaul-leave3">·</span></button>
+      <button type="button" class="preset" data-preset="soon14">🧳 2주 안에 떠나기 <span class="cnt" data-cnt="soon14">·</span></button>
+      <button type="button" class="preset" data-preset="discount10">📉 평균보다 10% 이상 싸게 <span class="cnt" data-cnt="discount10">·</span></button>
+    </div>
+  </section>
+
+  <section class="filters" id="filters" aria-label="특가 검색 조건">
+    <div class="filter-row">
+      <span class="f-label">출발지</span>
+      <div class="chips" id="f-origin" role="group" aria-label="출발지 선택">
+        <button type="button" class="chip is-on" data-value="ALL" aria-pressed="true">전체</button>
+        <button type="button" class="chip" data-value="ICN" aria-pressed="false">인천</button>
+        <button type="button" class="chip" data-value="PUS" aria-pressed="false">부산</button>
+        <button type="button" class="chip" data-value="CJJ" aria-pressed="false">청주</button>
+        <button type="button" class="chip" data-value="TAE" aria-pressed="false">대구</button>
+        <button type="button" class="chip" data-value="CJU" aria-pressed="false">제주</button>
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="f-label">지역</span>
+      <div class="chips" id="f-region" role="group" aria-label="지역 선택">
+        <button type="button" class="chip is-on" data-value="ALL" aria-pressed="true">전체</button>
+        <button type="button" class="chip" data-value="japan" aria-pressed="false">일본</button>
+        <button type="button" class="chip" data-value="southeast-asia" aria-pressed="false">동남아</button>
+        <button type="button" class="chip" data-value="china" aria-pressed="false">중국</button>
+        <button type="button" class="chip" data-value="longhaul" aria-pressed="false">유럽·미주·대양주</button>
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="f-label">출발월</span>
+      <div class="chips" id="f-month" role="group" aria-label="출발월 선택">
+        %%MONTH_CHIPS%%
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="f-label">최대 가격</span>
+      <div class="chips" id="f-price" role="group" aria-label="최대 가격 선택">
+        <button type="button" class="chip is-on" data-value="0" aria-pressed="true">전체</button>
+        <button type="button" class="chip" data-value="300000" aria-pressed="false">30만 이하</button>
+        <button type="button" class="chip" data-value="500000" aria-pressed="false">50만 이하</button>
+        <button type="button" class="chip" data-value="800000" aria-pressed="false">80만 이하</button>
+        <button type="button" class="chip" data-value="1200000" aria-pressed="false">120만 이하</button>
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="f-label">일정 조건</span>
+      <div class="chips" id="f-toggles" role="group" aria-label="일정 조건 토글">
+        <button type="button" class="chip toggle" data-toggle="weekend" aria-pressed="false">☀️ 주말 낀 일정</button>
+        <button type="button" class="chip toggle" data-toggle="zeroLeave" aria-pressed="false">🗓️ 연차 0일</button>
+        <button type="button" class="chip toggle" data-toggle="direct" aria-pressed="false">✈️ 직항만</button>
+      </div>
+    </div>
+    <div class="filter-foot">
+      <p class="result-count" id="result-count" aria-live="polite">조건에 맞는 특가 <b class="num">%%STAT_COUNT%%</b>건</p>
+      <div class="filter-actions">
+        <button type="button" id="reset" class="reset-btn">조건 초기화</button>
+        <label class="sort-box">정렬
+          <select id="sort" aria-label="정렬 기준">
+            <option value="price">최저가순</option>
+            <option value="discount">할인율순</option>
+            <option value="depart">출발 임박순</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="top-picks" aria-labelledby="top-title">
+    <div class="sec-head">
+      <h2 id="top-title">🔥 지금 눈여겨볼 TOP 특가</h2>
+      <p>할인율·연차 적음·출발 임박·주말 포함·직항을 합친 참고 점수로 지역별 한 곳씩 골라요</p>
+    </div>
+    <div class="top-strip" id="top-strip">
+      %%TOP_PICKS%%
+    </div>
+  </section>
+
+  <section id="deals" class="deals" aria-labelledby="deals-title">
+    <div class="sec-head deals-head">
+      <h2 id="deals-title">도시별 최저가</h2>
+      <p>성인 1인 왕복 · 세금 포함 기준 · 가격은 수집 시점 기준이며 최종 금액은 판매처에서 확인하세요</p>
+    </div>
+    <noscript><style>.grid .card[hidden]{display:flex !important}</style></noscript>
+    <div class="grid" id="grid">
+      %%CARDS%%
+    </div>
+    <div class="empty" id="empty" hidden>
+      <p class="empty-title">조건에 맞는 특가가 없어요.</p>
+      <p class="empty-sub">조건을 하나씩 풀거나 전체 조건으로 되돌려 보세요.</p>
+      <div class="empty-actions">
+        <button type="button" class="btn-line" data-action="reset">전체 조건으로 되돌리기</button>
+      </div>
+    </div>
+    <div class="more-wrap">
+      <button type="button" id="load-more" class="more-btn" hidden>더 보기</button>
+      <p class="more-note" id="more-note" hidden></p>
+    </div>
+    <noscript><p class="noscript-note">조건 필터와 정렬은 JavaScript가 켜져 있을 때 동작합니다. 지금은 전체 목록을 보여드리고 있어요.</p></noscript>
+  </section>
+
+  <section class="guide" id="guide" aria-labelledby="guide-title">
+    <div class="sec-head">
+      <h2 id="guide-title">에어득템 가격 읽는 법</h2>
+      <p>처음 오셨다면 이 네 가지만 알아두시면 돼요</p>
+    </div>
+    <div class="guide-grid">
+      <article class="guide-card">
+        <span class="g-ico">📉</span>
+        <h3>평균 대비 -N%</h3>
+        <p>같은 노선·같은 박수 일정의 <b>최근 30일 평소 가격</b>과 비교한 비율이에요. 평소보다 5% 이상 쌀 때만 배지를 붙이고, 10% 이상 싸면 “진짜 특가”로 따로 모아 볼 수 있어요.</p>
+      </article>
+      <article class="guide-card">
+        <span class="g-ico">🗓️</span>
+        <h3>연차 N일</h3>
+        <p>출발일부터 귀국일까지 중 <b>주말·공휴일이 아닌 날</b>의 수예요(주 5일 근무 기준, 2027년 관공서 공휴일 반영). 예: 금요일 출발·일요일 귀국이면 연차 1일, 토요일 출발·월요일 귀국이면 연차 1일.</p>
+      </article>
+      <article class="guide-card">
+        <span class="g-ico">☀️</span>
+        <h3>주말·연휴 배지</h3>
+        <p><b>☀️ 주말포함</b>은 출발~귀국 사이에 토요일이나 일요일이 들어간 일정, <b>🎌 연휴포함</b>은 공휴일이 끼어 있는 일정이에요. 연차를 아끼고 싶다면 <b>연차 0일</b> 필터를 켜 보세요.</p>
+      </article>
+      <article class="guide-card">
+        <span class="g-ico">🧪</span>
+        <h3>예시 데이터 표시</h3>
+        <p>지금 화면의 가격이 <b>예시 데이터</b> 배지로 표시돼 있으면 실제 운임이 아닌 미리보기 값이에요. 공식 제휴 API·공개 피드가 연결되면 실제 수집 가격으로 바뀌고 배지도 사라져요.</p>
+      </article>
+    </div>
+
+    <div class="faq" id="faq">
+      <h3 class="faq-title">자주 묻는 질문</h3>
+      %%FAQ_HTML%%
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5l7 2.2L12.3 20 21 3Z"/><path d="m10 12.7 4.6-4.4"/></svg>
+        </span>
+        <div>
+          <b>에어득템</b>
+          <p>땡처리·특가 항공권 한눈에 · 득템의 여행 버전</p>
+        </div>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="%%SISTER_URL%%" target="_blank" rel="noopener">득템 홈</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="terms.html">이용약관</a>
+        <a href="mailto:%%CONTACT_EMAIL%%?subject=%EC%97%90%EC%96%B4%EB%93%9D%ED%85%9C%20%EA%B0%80%EA%B2%A9%20%EC%98%A4%EB%A5%98%20%EC%A0%9C%EB%B3%B4">가격 오류 제보</a>
+      </nav>
+    </div>
+
+    <div class="foot-disclosure">
+      <p><b>제휴 고지</b> — %%DISCLOSURE%%</p>
+      <p><b>데이터 기준</b> — %%DATA_BASIS_NOTE%%</p>
+      <p><b>직접 판매하지 않음</b> — 에어득템은 항공권·호텔·투어를 직접 판매하거나 예약을 중개하지 않으며, 여행업 등록 사업자가 아닙니다. 예약·결제·취소·환불은 각 판매처의 규정을 따릅니다. 특가 운임은 환불·변경이 제한될 수 있으니 결제 전 운임 조건과 위탁 수하물 포함 여부를 꼭 확인하세요.</p>
+    </div>
+
+    <div class="foot-biz">
+      <p>상호 프로다팜 · 대표 김두원 · 사업자등록번호 441-06-03229 · 통신판매업신고 제2026-경기시흥-2097호 · 문의 <a href="mailto:%%CONTACT_EMAIL%%">%%CONTACT_EMAIL%%</a></p>
+      <p>이 사이트는 회원가입을 받지 않으며 이름·전화번호 같은 개인정보를 서버에 저장하지 않습니다. 검색 조건 기억은 지금 쓰는 브라우저에만 저장됩니다. · 데이터 최종 갱신 <span class="num">%%UPDATED_AT%% KST</span></p>
+    </div>
+  </div>
+</footer>
+
+<script type="application/json" id="deal-data">%%DEAL_JSON%%</script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

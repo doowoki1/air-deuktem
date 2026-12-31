@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /scripts/
+Disallow: /templates/
+Disallow: /tests/
+Disallow: /config/
+Disallow: /data/
+Sitemap: https://doowoki1.github.io/air-deuktem/sitemap.xml

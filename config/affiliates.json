@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "_note": "제휴 ID/키는 여기에 비밀로 넣지 말고 비워 두세요. 발급받은 ID는 GitHub Actions Secrets(TRIPCOM_ALLIANCE_ID, TRIPCOM_SID, MRT_API_KEY 등) 또는 로컬 환경변수로만 주입합니다. build_site.py는 환경변수가 있으면 이 값을 덮어씁니다.",
+  "disclosure": "이 사이트의 일부 링크는 제휴 링크입니다. 그 링크를 통해 예약이 이루어지면 운영자가 판매처로부터 수수료를 받을 수 있으며, 이용자가 지불하는 가격에는 영향이 없습니다. 제휴 여부는 정렬·표시 순서에 사용하지 않습니다.",
+  "site": {
+    "name": "에어득템",
+    "base_url": "https://doowoki1.github.io/air-deuktem/",
+    "sister_url": "https://deuk-tem.co.kr/",
+    "contact_email": "k.doowon@gmail.com"
+  },
+  "flight_provider_priority": ["tripcom", "myrealtrip", "naver"],
+  "providers": {
+    "naver": {
+      "name": "네이버 항공권",
+      "enabled": true,
+      "affiliate": false,
+      "flight_template": "https://flight.naver.com/flights/international/{origin}-{dest}-{dep_compact}/{dest}-{origin}-{ret_compact}?adult={adults}&child=0&infant=0&fareType=rt"
+    },
+    "myrealtrip": {
+      "name": "마이리얼트립 항공",
+      "enabled": true,
+      "affiliate": false,
+      "affiliate_id": "",
+      "affiliate_param": "",
+      "api_key_env": "MRT_API_KEY",
+      "flight_template": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd={origin}&depctycd={dest}&depctycd=&depctycd=&depctynm={origin_ko}&depctynm={dest_ko}&depctynm=&depctynm=&arrctycd={dest}&arrctycd={origin}&arrctycd=&arrctycd=&arrctynm={dest_ko}&arrctynm={origin_ko}&arrctynm=&arrctynm=&depdt={dep_compact}&depdt={ret_compact}&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount={adults}&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag={affiliate_suffix}"
+    },
+    "tripcom": {
+      "name": "트립닷컴",
+      "enabled": true,
+      "affiliate": false,
+      "alliance_id": "",
+      "sid": "",
+      "trip_sub1": "air-deuktem",
+      "tracking_query": "allianceid={alliance_id}&sid={sid}&trip_sub1={trip_sub1}",
+      "flight_template": "https://www.trip.com/flights/showfarefirst?dcity={origin_lower}&acity={dest_lower}&ddate={dep}&rdate={ret}&triptype=rt&class=y&quantity={adults}{tracking}",
+      "hotel_template": "https://www.trip.com/hotels/list?city={dest_lower}&checkin={dep}&checkout={ret}&adults=2{tracking}",
+      "tour_template": "https://www.trip.com/things-to-do/list?keyword={dest_en_url}{tracking}"
+    },
+    "threehoursahead": {
+      "name": "세시간전",
+      "enabled": false,
+      "affiliate": false,
+      "affiliate_id": "",
+      "flight_template": "",
+      "hotel_template": "",
+      "tour_template": ""
+    },
+    "google": {
+      "name": "구글 항공권",
+      "enabled": true,
+      "affiliate": false,
+      "flight_template": "https://www.google.com/travel/flights?q=Flights%20from%20{origin}%20to%20{dest}%20on%20{dep}%20through%20{ret}&hl=ko&curr=KRW"
+    }
+  }
+}
