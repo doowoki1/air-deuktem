@@ -6,7 +6,7 @@
 키는 환경변수/GitHub Secrets에서만 읽는다. 코드에 키를 넣지 않는다.
 키가 없으면 빈 결과와 사유를 JSON에 남기고 종료한다(예시 가격을 만들지 않는다).
 """
-import json, os, sys, urllib.request, urllib.parse
+import json, os, sys, urllib.request, urllib.parse, urllib.error
 from datetime import datetime, timezone, timedelta
 
 ROUTES = json.load(open(os.path.join(os.path.dirname(__file__), "routes.json"), encoding="utf-8"))
@@ -19,15 +19,22 @@ def fetch_myrealtrip(route, key):
     # TODO: 키 발급 후 docs.myrealtrip.com에서 정확한 경로/파라미터 확인.
     # 공개 문서 기준 후보: GET https://partner-ext-api.myrealtrip.com/v1/products/flight/calendar
     # 파라미터 주의: fromCityCode/toCityCode에는 도시코드가 아니라 공항코드(ICN 등)를 넣는다.
+    dep = (datetime.now(timezone(timedelta(hours=9))) + timedelta(days=14)).strftime("%Y-%m-%d")
     params = urllib.parse.urlencode({
         "fromCityCode": route["from"], "toCityCode": route["to"],
+        "departureDate": dep, "period": 3, "international": "true",
     })
     req = urllib.request.Request(
         f"https://partner-ext-api.myrealtrip.com/v1/products/flight/calendar?{params}",
-        headers={"Authorization": f"Bearer {key}", "Accept": "application/json"},
+        headers={"Authorization": f"Bearer {key.strip()}", "Accept": "application/json",
+                 "User-Agent": "air-deuktem/1.0 (+https://doowoki1.github.io/air-deuktem/)"},
     )
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")[:300].replace(key.strip(), "***")
+        raise RuntimeError(f"HTTP {e.code} {body}") from None
 
 
 DATE_KEYS=("departureDate","departDate","depart_date","date","depDate","outboundDate","startDate")
