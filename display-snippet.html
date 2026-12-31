@@ -1,0 +1,17 @@
+<!-- 표시 템플릿: data/flights.json을 읽어 카드로 표시. 예시 가격은 만들지 않는다. -->
+<div id="flight-deals"></div>
+<script>
+fetch('data/flights.json').then(r=>r.json()).then(d=>{
+  const box=document.getElementById('flight-deals');
+  if(!d.deals.length){box.innerHTML='<p>실제 운임을 불러오는 중입니다. 잠시 후 다시 확인해 주세요.</p>';return;}
+  box.innerHTML=d.deals.map(x=>`
+    <article class="deal">
+      <h3>${x.route} ${x.trip_type}</h3>
+      <p class="price">${Number(x.price_krw).toLocaleString()}원~</p>
+      <p>${x.departure_at||''} 출발 ${x.return_at?('· '+x.return_at+' 귀국'):''}</p>
+      <p>수하물: ${x.baggage} · ${x.conditions}</p>
+      <p class="meta">${x.collected_at} 수집 · 최종 가격은 예약 페이지에서 확인</p>
+      <a href="${x.link}" target="_blank" rel="noopener sponsored">가격 확인</a>
+    </article>`).join('');
+});
+</script>
