@@ -114,6 +114,10 @@
     if (d.holiday) out.push('<span class="bd bd-holiday">🎌 연휴포함</span>');
     if (d.leave_days === 0) out.push('<span class="bd bd-leave0">🗓️ 연차 0일</span>');
     else out.push('<span class="bd bd-leave">🗓️ 연차 ' + d.leave_days + '일</span>');
+    if (d.is_new) out.push('<span class="bd bd-new">🆕 신규</span>');
+    if (typeof d.price_change_krw === 'number' && d.price_change_krw < 0) out.push('<span class="bd bd-drop">▼ ' + fmtPrice(-d.price_change_krw) + '원 하락</span>');
+    else if (typeof d.price_change_krw === 'number' && d.price_change_krw > 0) out.push('<span class="bd bd-rise">▲ ' + fmtPrice(d.price_change_krw) + '원 상승</span>');
+    if (d.origin !== 'ICN') out.push('<span class="bd bd-local">지방 출발</span>');
     out.push(d.direct ? '<span class="bd bd-direct">직항</span>' : '<span class="bd bd-stop">경유</span>');
     out.push(d.baggage_included ? '<span class="bd bd-bag">수하물 포함</span>' : '<span class="bd bd-bag">수하물 별도</span>');
     return out.join('');
