@@ -56,7 +56,7 @@
       case 'weekend-short': return !!d.weekend && d.nights <= 2;
       case 'longhaul-leave3': return d.region === 'longhaul' && d.leave_days <= 3;
       case 'soon14': { var n = dayDiff(d.depart_date); return n >= 0 && n <= 14; }
-      case 'discount10': return d.discount_pct <= -10;
+      case 'discount10': return !d.is_demo && d.discount_pct != null && d.discount_pct <= -10;
       default: return true;
     }
   }
@@ -65,7 +65,7 @@
     if (state.origin !== 'ALL' && d.origin !== state.origin) return false;
     if (state.region !== 'ALL' && d.region !== state.region) return false;
     if (state.month !== 'ALL' && d.month !== state.month) return false;
-    if (state.maxPrice > 0 && d.price_krw > state.maxPrice) return false;
+    if (state.maxPrice > 0 && (d.is_demo || d.price_krw == null || d.price_krw > state.maxPrice)) return false;
     if (state.weekend && !d.weekend) return false;
     if (state.zeroLeave && d.leave_days !== 0) return false;
     if (state.direct && !d.direct) return false;
@@ -82,9 +82,10 @@
 
   function sortDeals(list) {
     var arr = list.slice();
-    var byPrice = function (a, b) { return a.price_krw - b.price_krw || a.depart_date.localeCompare(b.depart_date) || a.id.localeCompare(b.id); };
+    var priceOf = function (d) { return d.price_krw == null ? Infinity : d.price_krw; };
+    var byPrice = function (a, b) { return (priceOf(a) - priceOf(b)) || a.depart_date.localeCompare(b.depart_date) || a.id.localeCompare(b.id); };
     if (state.sort === 'discount') {
-      arr.sort(function (a, b) { return a.discount_pct - b.discount_pct || byPrice(a, b); });
+      arr.sort(function (a, b) { return ((a.discount_pct == null ? 0 : a.discount_pct) - (b.discount_pct == null ? 0 : b.discount_pct)) || byPrice(a, b); });
     } else if (state.sort === 'depart') {
       arr.sort(function (a, b) { return a.depart_date.localeCompare(b.depart_date) || byPrice(a, b); });
     } else {
@@ -97,7 +98,7 @@
 
   function badgesHTML(d) {
     var out = [];
-    if (d.discount_pct <= -5) out.push('<span class="bd bd-disc">평균 대비 ' + esc(d.discount_pct) + '%</span>');
+    if (!d.is_demo && d.discount_pct != null && d.discount_pct <= -5) out.push('<span class="bd bd-disc">평균 대비 ' + esc(d.discount_pct) + '%</span>');
     if (d.weekend) out.push('<span class="bd bd-weekend">☀️ 주말포함</span>');
     if (d.holiday) out.push('<span class="bd bd-holiday">🎌 연휴포함</span>');
     if (d.leave_days === 0) out.push('<span class="bd bd-leave0">🗓️ 연차 0일</span>');
@@ -120,7 +121,7 @@
       return '<a href="' + esc(c.href) + '" target="_blank" rel="' + relAttr(c) + '" data-link="compare-' + esc(c.provider) + '">' + esc(c.name) + '</a>';
     }).join('');
     return '' +
-      '<article class="card" data-id="' + esc(d.id) + '" data-region="' + esc(d.region) + '" data-origin="' + esc(d.origin) + '" data-month="' + esc(d.month) + '" data-price="' + d.price_krw + '" data-discount="' + d.discount_pct + '" data-depart="' + esc(d.depart_date) + '" data-direct="' + (d.direct ? 1 : 0) + '" data-weekend="' + (d.weekend ? 1 : 0) + '" data-holiday="' + (d.holiday ? 1 : 0) + '" data-leave="' + d.leave_days + '" data-nights="' + d.nights + '">' +
+      '<article class="card" data-id="' + esc(d.id) + '" data-region="' + esc(d.region) + '" data-origin="' + esc(d.origin) + '" data-month="' + esc(d.month) + '" data-price="' + (d.is_demo || d.price_krw == null ? 0 : d.price_krw) + '" data-discount="' + (d.is_demo || d.discount_pct == null ? 0 : d.discount_pct) + '" data-depart="' + esc(d.depart_date) + '" data-direct="' + (d.direct ? 1 : 0) + '" data-weekend="' + (d.weekend ? 1 : 0) + '" data-holiday="' + (d.holiday ? 1 : 0) + '" data-leave="' + d.leave_days + '" data-nights="' + d.nights + '">' +
         '<div class="card-top">' +
           '<div class="route">' +
             '<span class="route-main"><span>' + esc(d.origin_name) + '</span><span class="arrow" aria-hidden="true">→</span><span>' + esc(d.destination) + '</span></span>' +
@@ -131,8 +132,11 @@
         '<p class="card-dates"><b>' + mdLabel(d.depart_date) + '</b><span aria-hidden="true">~</span><b>' + mdLabel(d.return_date) + '</b><span class="nights">· ' + d.nights + '박 ' + d.days + '일</span>' + ddayHTML(d) + '</p>' +
         '<div class="badges">' + badgesHTML(d) + '</div>' +
         '<div class="price-row">' +
-          '<div><p class="price"><b class="num">' + fmtPrice(d.price_krw) + '</b><span>원</span></p><p class="price-meta">성인 1인 왕복 · 세금 포함</p></div>' +
-          '<p class="avg"><span>평소 30일 평균</span><s class="num">' + fmtPrice(d.avg_price_krw) + '원</s></p>' +
+          (d.is_demo
+            ? '<div><p class="price"><b>가격 확인</b></p><p class="price-meta">예시 일정 · 실제 운임은 판매처에서 확인</p></div>' +
+              '<p class="avg"><span>실제 수집 전</span></p>'
+            : '<div><p class="price"><b class="num">' + fmtPrice(d.price_krw) + '</b><span>원</span></p><p class="price-meta">성인 1인 왕복 · 세금 포함</p></div>' +
+              '<p class="avg"><span>평소 30일 평균</span><s class="num">' + fmtPrice(d.avg_price_krw) + '원</s></p>') +
         '</div>' +
         '<div class="card-meta">' +
           '<span class="src-badge ' + (d.is_demo ? 'demo' : 'live') + '">' + esc(d.source) + '</span>' +
