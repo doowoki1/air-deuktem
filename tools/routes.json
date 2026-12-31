@@ -1,8 +1,56 @@
 [
-  {"from":"ICN","to":"KIX","label":"인천-오사카"},
-  {"from":"PUS","to":"KIX","label":"부산-오사카"},
-  {"from":"ICN","to":"NRT","label":"인천-도쿄"},
-  {"from":"ICN","to":"DAD","label":"인천-다낭"},
-  {"from":"ICN","to":"BKK","label":"인천-방콕"},
-  {"from":"ICN","to":"TPE","label":"인천-타이베이"}
+  {
+    "from": "ICN",
+    "to": "KIX",
+    "label": "인천-오사카",
+    "destination": "오사카",
+    "destination_en": "Osaka",
+    "country": "일본",
+    "region": "japan"
+  },
+  {
+    "from": "PUS",
+    "to": "KIX",
+    "label": "부산-오사카",
+    "destination": "오사카",
+    "destination_en": "Osaka",
+    "country": "일본",
+    "region": "japan"
+  },
+  {
+    "from": "ICN",
+    "to": "NRT",
+    "label": "인천-도쿄",
+    "destination": "도쿄",
+    "destination_en": "Tokyo",
+    "country": "일본",
+    "region": "japan"
+  },
+  {
+    "from": "ICN",
+    "to": "DAD",
+    "label": "인천-다낭",
+    "destination": "다낭",
+    "destination_en": "Da Nang",
+    "country": "베트남",
+    "region": "southeast-asia"
+  },
+  {
+    "from": "ICN",
+    "to": "BKK",
+    "label": "인천-방콕",
+    "destination": "방콕",
+    "destination_en": "Bangkok",
+    "country": "태국",
+    "region": "southeast-asia"
+  },
+  {
+    "from": "ICN",
+    "to": "TPE",
+    "label": "인천-타이베이",
+    "destination": "타이베이",
+    "destination_en": "Taipei",
+    "country": "대만",
+    "region": "china"
+  }
 ]
