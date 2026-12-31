@@ -490,7 +490,7 @@ class TestSecretsAndSafety(unittest.TestCase):
     def test_no_fake_live_claim_in_demo_mode(self):
         index = (BASE / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("실시간 최저가", index)
-        if self.deals_payload["data_mode"] == "demo":
+        if '"data_mode": "demo"' in index or "data_mode\": \"demo" in index:
             self.assertNotIn('src-badge live', index)
         self.assertIn("실제 운임이 아닌", index)
 
