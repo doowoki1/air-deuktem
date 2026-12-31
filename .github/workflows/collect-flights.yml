@@ -1,0 +1,28 @@
+name: 항공 운임 수집
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # 6시간마다 (GitHub schedule은 지연/드롭될 수 있음)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 수집
+        env:
+          MYREALTRIP_API_KEY: ${{ secrets.MYREALTRIP_API_KEY }}
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+          TRAVELPAYOUTS_MARKER: ${{ secrets.TRAVELPAYOUTS_MARKER }}
+        run: python tools/collect_flights.py
+      - name: 변경 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/api-flights.json
+          git diff --cached --quiet || git commit -m "항공 운임 갱신"
+          git push
