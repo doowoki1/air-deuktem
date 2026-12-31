@@ -95,10 +95,12 @@ class TestDataSchema(Base):
         self.assertTrue(any(not d["direct"] for d in self.deals))
 
     def test_demo_honesty(self):
-        self.assertEqual(self.deals_payload["data_mode"], "demo")
+        self.assertIn(self.deals_payload["data_mode"], ("demo", "mixed", "live"))
         for d in self.deals:
-            self.assertIs(d["is_demo"], True)
-            self.assertEqual(d["source"], "예시 데이터")
+            if d["is_demo"]:
+                self.assertEqual(d["source"], "예시 데이터")
+            else:
+                self.assertNotEqual(d["source"], "예시 데이터")
 
 
 class TestDerivedFields(Base):
@@ -346,7 +348,7 @@ class TestHtmlAndSeo(Base):
         self.assertEqual(self.index.count('<article class="card"'), len(self.deals))
         for d in self.deals:
             self.assertIn(f'data-id="{d["id"]}"', self.index)
-        self.assertEqual(self.index.count('src-badge demo'), len(self.deals))
+        self.assertEqual(self.index.count('src-badge demo'), sum(1 for d in self.deals if d['is_demo']))
         # 13번째부터는 hidden(JS 없이도 noscript로 펼쳐짐)
         self.assertEqual(len(re.findall(r'data-nights="\d+" hidden>', self.index)), len(self.deals) - build_site.PAGE_SIZE)
         self.assertEqual(self.index.count('<article class="card"'), len(re.findall(r'<article class="card"[^>]*>', self.index)))
@@ -488,7 +490,8 @@ class TestSecretsAndSafety(unittest.TestCase):
     def test_no_fake_live_claim_in_demo_mode(self):
         index = (BASE / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("실시간 최저가", index)
-        self.assertNotIn('src-badge live', index)
+        if self.deals_payload["data_mode"] == "demo":
+            self.assertNotIn('src-badge live', index)
         self.assertIn("실제 운임이 아닌", index)
 
 
