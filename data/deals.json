@@ -584,7 +584,7 @@
    "destination_en": "Manila",
    "country": "필리핀",
    "region": "southeast-asia",
-   "airline": "5J",
+   "airline": "세부퍼시픽",
    "airline_code": "5J",
    "depart_date": "2027-03-04",
    "return_date": "2027-03-06",
@@ -653,7 +653,7 @@
      }
     ]
    },
-   "search": "인천 icn 마닐라 manila mnl 필리핀 동남아 5j 5j 2027-03",
+   "search": "인천 icn 마닐라 manila mnl 필리핀 동남아 세부퍼시픽 5j 2027-03",
    "score": 11.0,
    "top_score": 25.33,
    "top_reason": "실제 가격·노선 인기도 기준"
@@ -2470,7 +2470,7 @@
    "destination_en": "Manila",
    "country": "필리핀",
    "region": "southeast-asia",
-   "airline": "5J",
+   "airline": "세부퍼시픽",
    "airline_code": "5J",
    "depart_date": "2027-04-24",
    "return_date": "2027-04-26",
@@ -2539,7 +2539,7 @@
      }
     ]
    },
-   "search": "인천 icn 마닐라 manila mnl 필리핀 동남아 5j 5j 2027-04",
+   "search": "인천 icn 마닐라 manila mnl 필리핀 동남아 세부퍼시픽 5j 2027-04",
    "score": 15.0,
    "top_score": 28.33,
    "top_reason": "실제 가격·노선 인기도 기준"
@@ -2634,7 +2634,7 @@
    "destination_en": "Cebu",
    "country": "필리핀",
    "region": "southeast-asia",
-   "airline": "5J",
+   "airline": "세부퍼시픽",
    "airline_code": "5J",
    "depart_date": "2027-04-03",
    "return_date": "2027-04-05",
@@ -2703,7 +2703,7 @@
      }
     ]
    },
-   "search": "인천 icn 세부 cebu ceb 필리핀 동남아 5j 5j 2027-04",
+   "search": "인천 icn 세부 cebu ceb 필리핀 동남아 세부퍼시픽 5j 2027-04",
    "score": 15.0,
    "top_score": 27.43,
    "top_reason": "실제 가격·노선 인기도 기준"
@@ -4192,7 +4192,7 @@
    "destination_en": "Cebu",
    "country": "필리핀",
    "region": "southeast-asia",
-   "airline": "5J",
+   "airline": "세부퍼시픽",
    "airline_code": "5J",
    "depart_date": "2027-05-25",
    "return_date": "2027-05-27",
@@ -4261,7 +4261,7 @@
      }
     ]
    },
-   "search": "인천 icn 세부 cebu ceb 필리핀 동남아 5j 5j 2027-05",
+   "search": "인천 icn 세부 cebu ceb 필리핀 동남아 세부퍼시픽 5j 2027-05",
    "score": 4.0,
    "top_score": 18.43,
    "top_reason": "실제 가격·노선 인기도 기준"
