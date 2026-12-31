@@ -9,15 +9,6 @@
     "region": "japan"
   },
   {
-    "from": "PUS",
-    "to": "KIX",
-    "label": "부산-오사카",
-    "destination": "오사카",
-    "destination_en": "Osaka",
-    "country": "일본",
-    "region": "japan"
-  },
-  {
     "from": "ICN",
     "to": "NRT",
     "label": "인천-도쿄",
@@ -28,44 +19,8 @@
   },
   {
     "from": "ICN",
-    "to": "DAD",
-    "label": "인천-다낭",
-    "destination": "다낭",
-    "destination_en": "Da Nang",
-    "country": "베트남",
-    "region": "southeast-asia"
-  },
-  {
-    "from": "ICN",
-    "to": "BKK",
-    "label": "인천-방콕",
-    "destination": "방콕",
-    "destination_en": "Bangkok",
-    "country": "태국",
-    "region": "southeast-asia"
-  },
-  {
-    "from": "ICN",
-    "to": "TPE",
-    "label": "인천-타이베이",
-    "destination": "타이베이",
-    "destination_en": "Taipei",
-    "country": "대만",
-    "region": "china"
-  },
-  {
-    "from": "ICN",
     "to": "FUK",
     "label": "인천-후쿠오카",
-    "destination": "후쿠오카",
-    "destination_en": "Fukuoka",
-    "country": "일본",
-    "region": "japan"
-  },
-  {
-    "from": "PUS",
-    "to": "FUK",
-    "label": "부산-후쿠오카",
     "destination": "후쿠오카",
     "destination_en": "Fukuoka",
     "country": "일본",
@@ -82,6 +37,60 @@
   },
   {
     "from": "ICN",
+    "to": "NGO",
+    "label": "인천-나고야",
+    "destination": "나고야",
+    "destination_en": "Nagoya",
+    "country": "일본",
+    "region": "japan"
+  },
+  {
+    "from": "ICN",
+    "to": "CTS",
+    "label": "인천-삿포로",
+    "destination": "삿포로",
+    "destination_en": "Sapporo",
+    "country": "일본",
+    "region": "japan"
+  },
+  {
+    "from": "ICN",
+    "to": "KMJ",
+    "label": "인천-구마모토",
+    "destination": "구마모토",
+    "destination_en": "Kumamoto",
+    "country": "일본",
+    "region": "japan"
+  },
+  {
+    "from": "ICN",
+    "to": "MYJ",
+    "label": "인천-마쓰야마",
+    "destination": "마쓰야마",
+    "destination_en": "Matsuyama",
+    "country": "일본",
+    "region": "japan"
+  },
+  {
+    "from": "ICN",
+    "to": "TPE",
+    "label": "인천-타이베이",
+    "destination": "타이베이",
+    "destination_en": "Taipei",
+    "country": "대만",
+    "region": "china"
+  },
+  {
+    "from": "ICN",
+    "to": "KHH",
+    "label": "인천-가오슝",
+    "destination": "가오슝",
+    "destination_en": "Kaohsiung",
+    "country": "대만",
+    "region": "china"
+  },
+  {
+    "from": "ICN",
     "to": "HKG",
     "label": "인천-홍콩",
     "destination": "홍콩",
@@ -91,10 +100,19 @@
   },
   {
     "from": "ICN",
-    "to": "SGN",
-    "label": "인천-호치민",
-    "destination": "호치민",
-    "destination_en": "Ho Chi Minh",
+    "to": "MFM",
+    "label": "인천-마카오",
+    "destination": "마카오",
+    "destination_en": "Macau",
+    "country": "마카오",
+    "region": "china"
+  },
+  {
+    "from": "ICN",
+    "to": "DAD",
+    "label": "인천-다낭",
+    "destination": "다낭",
+    "destination_en": "Da Nang",
     "country": "베트남",
     "region": "southeast-asia"
   },
@@ -109,12 +127,138 @@
   },
   {
     "from": "ICN",
+    "to": "SGN",
+    "label": "인천-호치민",
+    "destination": "호치민",
+    "destination_en": "Ho Chi Minh",
+    "country": "베트남",
+    "region": "southeast-asia"
+  },
+  {
+    "from": "ICN",
+    "to": "CXR",
+    "label": "인천-나트랑",
+    "destination": "나트랑",
+    "destination_en": "Nha Trang",
+    "country": "베트남",
+    "region": "southeast-asia"
+  },
+  {
+    "from": "ICN",
+    "to": "BKK",
+    "label": "인천-방콕",
+    "destination": "방콕",
+    "destination_en": "Bangkok",
+    "country": "태국",
+    "region": "southeast-asia"
+  },
+  {
+    "from": "ICN",
+    "to": "CNX",
+    "label": "인천-치앙마이",
+    "destination": "치앙마이",
+    "destination_en": "Chiang Mai",
+    "country": "태국",
+    "region": "southeast-asia"
+  },
+  {
+    "from": "ICN",
+    "to": "HKT",
+    "label": "인천-푸켓",
+    "destination": "푸켓",
+    "destination_en": "Phuket",
+    "country": "태국",
+    "region": "southeast-asia"
+  },
+  {
+    "from": "ICN",
     "to": "CEB",
     "label": "인천-세부",
     "destination": "세부",
     "destination_en": "Cebu",
     "country": "필리핀",
     "region": "southeast-asia"
+  },
+  {
+    "from": "ICN",
+    "to": "MNL",
+    "label": "인천-마닐라",
+    "destination": "마닐라",
+    "destination_en": "Manila",
+    "country": "필리핀",
+    "region": "southeast-asia"
+  },
+  {
+    "from": "ICN",
+    "to": "SIN",
+    "label": "인천-싱가포르",
+    "destination": "싱가포르",
+    "destination_en": "Singapore",
+    "country": "싱가포르",
+    "region": "southeast-asia"
+  },
+  {
+    "from": "ICN",
+    "to": "KUL",
+    "label": "인천-쿠알라룸푸르",
+    "destination": "쿠알라룸푸르",
+    "destination_en": "Kuala Lumpur",
+    "country": "말레이시아",
+    "region": "southeast-asia"
+  },
+  {
+    "from": "ICN",
+    "to": "DPS",
+    "label": "인천-발리",
+    "destination": "발리",
+    "destination_en": "Bali",
+    "country": "인도네시아",
+    "region": "southeast-asia"
+  },
+  {
+    "from": "PUS",
+    "to": "KIX",
+    "label": "부산-오사카",
+    "destination": "오사카",
+    "destination_en": "Osaka",
+    "country": "일본",
+    "region": "japan"
+  },
+  {
+    "from": "PUS",
+    "to": "NRT",
+    "label": "부산-도쿄",
+    "destination": "도쿄",
+    "destination_en": "Tokyo",
+    "country": "일본",
+    "region": "japan"
+  },
+  {
+    "from": "PUS",
+    "to": "FUK",
+    "label": "부산-후쿠오카",
+    "destination": "후쿠오카",
+    "destination_en": "Fukuoka",
+    "country": "일본",
+    "region": "japan"
+  },
+  {
+    "from": "PUS",
+    "to": "TPE",
+    "label": "부산-타이베이",
+    "destination": "타이베이",
+    "destination_en": "Taipei",
+    "country": "대만",
+    "region": "china"
+  },
+  {
+    "from": "PUS",
+    "to": "HKG",
+    "label": "부산-홍콩",
+    "destination": "홍콩",
+    "destination_en": "Hong Kong",
+    "country": "홍콩",
+    "region": "china"
   },
   {
     "from": "PUS",
@@ -124,5 +268,131 @@
     "destination_en": "Da Nang",
     "country": "베트남",
     "region": "southeast-asia"
+  },
+  {
+    "from": "PUS",
+    "to": "BKK",
+    "label": "부산-방콕",
+    "destination": "방콕",
+    "destination_en": "Bangkok",
+    "country": "태국",
+    "region": "southeast-asia"
+  },
+  {
+    "from": "PUS",
+    "to": "CEB",
+    "label": "부산-세부",
+    "destination": "세부",
+    "destination_en": "Cebu",
+    "country": "필리핀",
+    "region": "southeast-asia"
+  },
+  {
+    "from": "TAE",
+    "to": "KIX",
+    "label": "대구-오사카",
+    "destination": "오사카",
+    "destination_en": "Osaka",
+    "country": "일본",
+    "region": "japan"
+  },
+  {
+    "from": "TAE",
+    "to": "FUK",
+    "label": "대구-후쿠오카",
+    "destination": "후쿠오카",
+    "destination_en": "Fukuoka",
+    "country": "일본",
+    "region": "japan"
+  },
+  {
+    "from": "TAE",
+    "to": "DAD",
+    "label": "대구-다낭",
+    "destination": "다낭",
+    "destination_en": "Da Nang",
+    "country": "베트남",
+    "region": "southeast-asia"
+  },
+  {
+    "from": "TAE",
+    "to": "TPE",
+    "label": "대구-타이베이",
+    "destination": "타이베이",
+    "destination_en": "Taipei",
+    "country": "대만",
+    "region": "china"
+  },
+  {
+    "from": "CJJ",
+    "to": "KIX",
+    "label": "청주-오사카",
+    "destination": "오사카",
+    "destination_en": "Osaka",
+    "country": "일본",
+    "region": "japan"
+  },
+  {
+    "from": "CJJ",
+    "to": "FUK",
+    "label": "청주-후쿠오카",
+    "destination": "후쿠오카",
+    "destination_en": "Fukuoka",
+    "country": "일본",
+    "region": "japan"
+  },
+  {
+    "from": "CJJ",
+    "to": "DAD",
+    "label": "청주-다낭",
+    "destination": "다낭",
+    "destination_en": "Da Nang",
+    "country": "베트남",
+    "region": "southeast-asia"
+  },
+  {
+    "from": "CJJ",
+    "to": "TPE",
+    "label": "청주-타이베이",
+    "destination": "타이베이",
+    "destination_en": "Taipei",
+    "country": "대만",
+    "region": "china"
+  },
+  {
+    "from": "CJU",
+    "to": "KIX",
+    "label": "제주-오사카",
+    "destination": "오사카",
+    "destination_en": "Osaka",
+    "country": "일본",
+    "region": "japan"
+  },
+  {
+    "from": "CJU",
+    "to": "NRT",
+    "label": "제주-도쿄",
+    "destination": "도쿄",
+    "destination_en": "Tokyo",
+    "country": "일본",
+    "region": "japan"
+  },
+  {
+    "from": "CJU",
+    "to": "TPE",
+    "label": "제주-타이베이",
+    "destination": "타이베이",
+    "destination_en": "Taipei",
+    "country": "대만",
+    "region": "china"
+  },
+  {
+    "from": "CJU",
+    "to": "HKG",
+    "label": "제주-홍콩",
+    "destination": "홍콩",
+    "destination_en": "Hong Kong",
+    "country": "홍콩",
+    "region": "china"
   }
 ]
