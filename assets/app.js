@@ -15,7 +15,7 @@
   var state = {
     origin: 'ALL', region: 'ALL', month: 'ALL', maxPrice: 0,
     weekend: false, zeroLeave: false, direct: false,
-    sort: 'price', q: '', preset: null, visible: PAGE_SIZE
+    sort: 'diverse', q: '', preset: null, visible: PAGE_SIZE
   };
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
@@ -85,8 +85,23 @@
     var byPrice = function (a, b) { return (priceOf(a) - priceOf(b)) || a.depart_date.localeCompare(b.depart_date) || a.id.localeCompare(b.id); };
     if (state.sort === 'depart') {
       arr.sort(function (a, b) { return a.depart_date.localeCompare(b.depart_date) || byPrice(a, b); });
-    } else {
+    } else if (state.sort === 'price') {
       arr.sort(byPrice);
+    } else {
+      // 다양한 도시순: 목적지별 최저가 순으로 한 장씩 번갈아 배치
+      arr.sort(byPrice);
+      var groups = {}, order = [];
+      arr.forEach(function (d) {
+        if (!groups[d.destination_code]) { groups[d.destination_code] = []; order.push(d.destination_code); }
+        groups[d.destination_code].push(d);
+      });
+      var out = [], left = arr.length;
+      while (left > 0) {
+        order.forEach(function (code) {
+          if (groups[code].length) { out.push(groups[code].shift()); left--; }
+        });
+      }
+      return out;
     }
     return arr;
   }
@@ -224,7 +239,7 @@
   function resetAll() {
     state.origin = 'ALL'; state.region = 'ALL'; state.month = 'ALL'; state.maxPrice = 0;
     state.weekend = false; state.zeroLeave = false; state.direct = false;
-    state.sort = 'price'; state.q = ''; state.preset = null; state.visible = PAGE_SIZE;
+    state.sort = 'diverse'; state.q = ''; state.preset = null; state.visible = PAGE_SIZE;
     syncChips(); render();
   }
 
