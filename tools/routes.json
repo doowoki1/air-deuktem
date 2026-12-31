@@ -1,0 +1,8 @@
+[
+  {"from":"ICN","to":"KIX","label":"인천-오사카"},
+  {"from":"PUS","to":"KIX","label":"부산-오사카"},
+  {"from":"ICN","to":"NRT","label":"인천-도쿄"},
+  {"from":"ICN","to":"DAD","label":"인천-다낭"},
+  {"from":"ICN","to":"BKK","label":"인천-방콕"},
+  {"from":"ICN","to":"TPE","label":"인천-타이베이"}
+]
