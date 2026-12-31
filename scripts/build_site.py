@@ -331,7 +331,7 @@ def _rel(link: dict) -> str:
 
 def render_badges(d: dict) -> str:
     out = []
-    if d["discount_pct"] <= -5:
+    if not d["is_demo"] and d["discount_pct"] <= -5:
         out.append(f'<span class="bd bd-disc">평균 대비 {d["discount_pct"]}%</span>')
     if d["weekend"]:
         out.append('<span class="bd bd-weekend">☀️ 주말포함</span>')
@@ -367,7 +367,7 @@ def render_card(d: dict, hidden: bool = False) -> str:
     tour = L["tour"]
     return (
         f'<article class="card" data-id="{_e(d["id"])}" data-region="{_e(d["region"])}" data-origin="{_e(d["origin"])}" '
-        f'data-month="{_e(d["month"])}" data-price="{d["price_krw"]}" data-discount="{d["discount_pct"]}" '
+        f'data-month="{_e(d["month"])}" data-price="{0 if d["is_demo"] else d["price_krw"]}" data-discount="{0 if d["is_demo"] else d["discount_pct"]}" '
         f'data-depart="{_e(d["depart_date"])}" data-direct="{1 if d["direct"] else 0}" data-weekend="{1 if d["weekend"] else 0}" '
         f'data-holiday="{1 if d["holiday"] else 0}" data-leave="{d["leave_days"]}" data-nights="{d["nights"]}"{h}>'
         '<div class="card-top">'
@@ -381,9 +381,11 @@ def render_card(d: dict, hidden: bool = False) -> str:
         f'<span class="nights">· {d["nights"]}박 {d["days"]}일</span>{render_dday(d)}</p>'
         f'<div class="badges">{render_badges(d)}</div>'
         '<div class="price-row">'
-        f'<div><p class="price"><b class="num">{fmt_price(d["price_krw"])}</b><span>원</span></p><p class="price-meta">성인 1인 왕복 · 세금 포함</p></div>'
-        f'<p class="avg"><span>평소 30일 평균</span><s class="num">{fmt_price(d["avg_price_krw"])}원</s></p>'
-        '</div>'
+        + ('<div><p class="price"><b>가격 확인</b></p><p class="price-meta">예시 일정 · 실제 운임은 판매처에서 확인</p></div>'
+           '<p class="avg"><span>실제 수집 전</span></p>' if d["is_demo"] else
+           f'<div><p class="price"><b class="num">{fmt_price(d["price_krw"])}</b><span>원</span></p><p class="price-meta">성인 1인 왕복 · 세금 포함</p></div>'
+           f'<p class="avg"><span>평소 30일 평균</span><s class="num">{fmt_price(d["avg_price_krw"])}원</s></p>')
+        + '</div>'
         '<div class="card-meta">'
         f'<span class="src-badge {"demo" if d["is_demo"] else "live"}">{_e(d["source"])}</span>'
         f'<span>갱신 {_e(d["updated_short"])}</span>'
@@ -409,15 +411,17 @@ def render_pick(d: dict, rank: int) -> str:
     if d["holiday"]:
         tags.append("<i>연휴</i>")
     tags.append("<i>직항</i>" if d["direct"] else "<i>경유</i>")
+    pick_price = ('<span class="pick-price"><b>가격 확인</b></span>' if d["is_demo"]
+                  else f'<span class="pick-price"><b>{fmt_price(d["price_krw"])}</b><span>원 · 1인 왕복</span></span>')
     return (
         f'<a class="pick" href="{_e(flight["href"])}" target="_blank" rel="{_rel(flight)}" data-id="{_e(d["id"])}" data-link="flight">'
         f'<span class="pick-rank">TOP {rank} · {_e(d["region_name"])}</span>'
-        f'<span class="pick-disc">{d["discount_pct"]}%</span>'
+        f'<span class="pick-disc">{"예시" if d["is_demo"] else str(d["discount_pct"]) + "%"}</span>'
         f'<span class="pick-route">{_e(d["origin_name"])} → {_e(d["destination"])}'
-        f'<small>{_e(d["airline"])} · {d["nights"]}박 {d["days"]}일 · 평소 {fmt_price(d["avg_price_krw"])}원</small></span>'
+        f'<small>{_e(d["airline"])} · {d["nights"]}박 {d["days"]}일{" · 실제 운임은 판매처에서 확인" if d["is_demo"] else " · 평소 " + fmt_price(d["avg_price_krw"]) + "원"}</small></span>'
         f'<span class="pick-dates">{md_weekday(d["depart_date"])} ~ {md_weekday(d["return_date"])}</span>'
         f'<span class="pick-tags">{"".join(tags)}</span>'
-        f'<span class="pick-price"><b>{fmt_price(d["price_krw"])}</b><span>원 · 1인 왕복</span></span>'
+        f'{pick_price}'
         f'<span class="pick-foot"><span>호텔·투어도 비교</span><span class="go">항공권 확인하기 →</span></span>'
         '</a>'
     )
@@ -488,7 +492,7 @@ def build_demo_banner(mode: str, live_n: int, demo_n: int) -> str:
     else:
         msg = (
             "<b>지금은 화면 미리보기용 ‘예시 데이터’입니다.</b> "
-            "표시된 가격은 실제 운임이 아닌 예시 값이며, 공식 제휴 API·공개 피드가 연결되면 실제 수집 가격으로 바뀝니다. 최종 가격은 판매처에서 확인하세요."
+            "예시 가격은 숨겨 두었으며, 실제 운임은 판매처에서 확인하세요. 공식 제휴 API가 연결되면 실제 수집 가격으로 바뀝니다."
         )
     return (
         '<div class="demo-banner" role="note">'
@@ -545,16 +549,25 @@ def build() -> dict[str, str]:
     top = select_top_picks(deals)
     cards = "\n".join(render_card(d, hidden=(i >= PAGE_SIZE)) for i, d in enumerate(deals))
     picks = "\n".join(render_pick(d, i + 1) for i, d in enumerate(top))
-    max_discount = min(d["discount_pct"] for d in deals)
+    live_discounts = [d["discount_pct"] for d in deals if not d["is_demo"]]
+    max_discount = min(live_discounts) if live_discounts else None
     zero_leave = sum(1 for d in deals if d["leave_days"] == 0)
 
     live_n = sum(1 for d in deals if not d["is_demo"])
     demo_n = sum(1 for d in deals if d["is_demo"])
 
+    payload_deals = []
+    for d in deals:
+        pd = dict(d)
+        if pd["is_demo"]:
+            pd["price_krw"] = None
+            pd["avg_price_krw"] = None
+            pd["discount_pct"] = None
+        payload_deals.append(pd)
     payload = {
         "generated_at": generated_at,
         "data_mode": mode,
-        "deals": deals,
+        "deals": payload_deals,
         "meta": {
             "page_size": PAGE_SIZE,
             "origin_names": ORIGINS,
@@ -588,7 +601,7 @@ def build() -> dict[str, str]:
         "DISCLOSURE": _e(cfg["disclosure"]),
         "DATA_BASIS_NOTE": _e(data_basis),
         "STAT_COUNT": str(len(deals)),
-        "STAT_MAX_DISCOUNT": f"{max_discount}%",
+        "STAT_MAX_DISCOUNT": f"{max_discount}%" if max_discount is not None else "—",
         "STAT_ZERO_LEAVE": str(zero_leave),
         "MONTH_CHIPS": render_month_chips(deals),
         "TOP_PICKS": picks,
