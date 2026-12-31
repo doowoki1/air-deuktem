@@ -29,6 +29,56 @@ def fetch_myrealtrip(route, key):
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode("utf-8"))
 
+
+DATE_KEYS=("departureDate","departDate","depart_date","date","depDate","outboundDate","startDate")
+PRICE_KEYS=("price","minPrice","lowestPrice","totalPrice","fare","amount","priceKrw","salePrice")
+RET_KEYS=("returnDate","return_date","inboundDate","endDate")
+AIR_KEYS=("airlineName","airline","carrierName","carrier")
+def _find_items(node, out=None):
+    out=[] if out is None else out
+    if isinstance(node,dict):
+        if any(k in node for k in DATE_KEYS) and any(k in node for k in PRICE_KEYS):
+            out.append(node)
+        for v in node.values(): _find_items(v,out)
+    elif isinstance(node,list):
+        for v in node: _find_items(v,out)
+    return out
+def _shape(node,depth=0):
+    if depth>3: return type(node).__name__
+    if isinstance(node,dict): return {k:_shape(v,depth+1) for k,v in list(node.items())[:20]}
+    if isinstance(node,list): return [_shape(node[0],depth+1)] if node else []
+    return type(node).__name__
+def _date(v):
+    s=str(v or "")[:10]
+    try: return datetime.strptime(s,"%Y-%m-%d").date()
+    except ValueError: return None
+def parse_myrealtrip(route, raw):
+    items=_find_items(raw); deals=[]
+    for it in items:
+        dep=_date(next((it[k] for k in DATE_KEYS if k in it),None))
+        price=next((it[k] for k in PRICE_KEYS if k in it),None)
+        try: price=int(float(str(price).replace(",","")))
+        except (TypeError,ValueError): continue
+        if not dep or price<=0: continue
+        ret=_date(next((it[k] for k in RET_KEYS if k in it),None))
+        nights=int(it.get("nights") or it.get("period") or 3)
+        if not ret or ret<=dep: ret=dep+timedelta(days=max(1,nights))
+        airline=str(next((it[k] for k in AIR_KEYS if it.get(k)),"마이리얼트립 최저가"))
+        deals.append({"id":f"mrt-{route['from'].lower()}-{route['to'].lower()}-{dep:%Y%m%d}",
+          "origin":route["from"],"destination_code":route["to"],"destination":route["destination"],
+          "destination_en":route["destination_en"],"country":route["country"],"region":route["region"],
+          "airline":airline,"airline_code":str(it.get("airlineCode") or "MRT")[:3].upper(),
+          "depart_date":dep.isoformat(),"return_date":ret.isoformat(),
+          "nights":(ret-dep).days,"days":(ret-dep).days+1,"price_krw":price,
+          "direct":bool(it.get("direct",True)),"baggage_included":bool(it.get("baggageIncluded",False)),
+          "source":"마이리얼트립 파트너 API","is_demo":False,"collected_at":now_kst()})
+    # 노선별 최저가 날짜 최대 5건, 평균가는 수집된 전체 가격 중앙값
+    deals.sort(key=lambda d:d["price_krw"])
+    if deals:
+        prices=sorted(d["price_krw"] for d in deals); med=prices[len(prices)//2]
+        for d in deals: d["avg_price_krw"]=max(med,d["price_krw"])
+    return deals[:5], _shape(raw)
+
 def fetch_travelpayouts(route, token, marker):
     month = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m")
     params = urllib.parse.urlencode({
@@ -69,9 +119,11 @@ def main():
         try:
             if mrt_key:
                 raw = fetch_myrealtrip(route, mrt_key)
-                # TODO: 실제 응답 구조 확인 후 deals 변환 코드 작성. 원본을 그대로 노출하지 않는다.
-                errors.append(f"{route['label']}: 마이리얼트립 응답 구조 확인 필요 (키 발급 후 1회 점검)")
-                # 응답 원본은 로그에 남기지 않는다
+                parsed, shape = parse_myrealtrip(route, raw)
+                if parsed:
+                    deals.extend(parsed)
+                else:
+                    errors.append(f"{route['label']}: 응답에서 날짜·가격 항목을 찾지 못함 shape={json.dumps(shape,ensure_ascii=False)[:800]}")
             elif tp_token:
                 deals.extend(fetch_travelpayouts(route, tp_token, tp_marker))
         except Exception as e:
