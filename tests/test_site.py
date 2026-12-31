@@ -469,7 +469,9 @@ class TestSecretsAndSafety(unittest.TestCase):
             self.assertIn(needle, gi)
 
     def test_workflow_yaml(self):
-        wf = (BASE / "workflow-update.yml").read_text(encoding="utf-8")
+        # 실제 워크플로(.github/workflows/update.yml)가 있으면 그 파일을, 아직 없으면 루트 초안을 검증한다
+        live = BASE / ".github" / "workflows" / "update.yml"
+        wf = (live if live.exists() else BASE / "workflow-update.yml").read_text(encoding="utf-8")
         for cron in ('"0 22 * * *"', '"0 3 * * *"', '"0 9 * * *"', '"0 13 * * *"'):
             self.assertIn(cron, wf)
         self.assertIn("pages: write", wf)
@@ -478,8 +480,6 @@ class TestSecretsAndSafety(unittest.TestCase):
         self.assertIn("secrets.MRT_API_KEY", wf)
         self.assertNotIn("ghp_", wf)
         self.assertNotIn("sk-", wf)
-        # 워크플로 파일은 .github/workflows 안에 두면 앱 권한으로 푸시할 수 없어 루트에 둔다
-        self.assertFalse((BASE / ".github" / "workflows" / "update.yml").exists())
 
     def test_no_fake_live_claim_in_demo_mode(self):
         index = (BASE / "index.html").read_text(encoding="utf-8")
