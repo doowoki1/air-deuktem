@@ -238,6 +238,49 @@ def merge_sources(seed: dict, collected: dict | None) -> tuple[list[dict], str, 
     return live, "live", generated_at, ([d["source"] for d in live])
 
 
+
+def dedupe_deals(raw_deals: list[dict]) -> list[dict]:
+    """중복 제거 + 도시 다양성 정렬.
+
+    - 같은 노선(출발-도착)은 대표 최대 2건: 최저가 + 다른 달·가격/날짜 차이 충분한 1건
+    - 같은 목적지는 전체 최대 4건 (출발지 다양성 유지)
+    - 정렬은 목적지별 라운드로빈이라 첫 화면에 여러 도시가 섞여 보인다.
+    """
+    by_route: dict[tuple, list[dict]] = {}
+    for d in raw_deals:
+        by_route.setdefault((d["origin"], d["destination_code"]), []).append(d)
+    picked = []
+    for route_deals in by_route.values():
+        route_deals.sort(key=lambda d: (d["price_krw"], d["depart_date"]))
+        chosen = [route_deals[0]]
+        for d in route_deals[1:]:
+            if len(chosen) >= 2:
+                break
+            first = chosen[0]
+            if d["depart_date"][:7] == first["depart_date"][:7]:
+                continue
+            price_gap = abs(d["price_krw"] - first["price_krw"]) / first["price_krw"]
+            day_gap = abs((dt.date.fromisoformat(d["depart_date"]) - dt.date.fromisoformat(first["depart_date"])).days)
+            if price_gap >= 0.05 or day_gap >= 45:
+                chosen.append(d)
+        picked.extend(chosen)
+    # 목적지 전체 상한 4건 (저렴한 순)
+    by_dest: dict[str, list[dict]] = {}
+    for d in sorted(picked, key=lambda d: d["price_krw"]):
+        by_dest.setdefault(d["destination_code"], []).append(d)
+    capped = [d for ds in by_dest.values() for d in ds[:4]]
+    # 목적지 라운드로빈: 도시별 최저가 순으로 한 장씩 번갈아 배치
+    groups: dict[str, list[dict]] = {}
+    for d in sorted(capped, key=lambda d: d["price_krw"]):
+        groups.setdefault(d["destination_code"], []).append(d)
+    ordered_groups = sorted(groups.values(), key=lambda ds: ds[0]["price_krw"])
+    out = []
+    while any(ordered_groups):
+        for g in ordered_groups:
+            if g:
+                out.append(g.pop(0))
+    return out
+
 def value_score(d: dict) -> float:
     """TOP 특가 참고 점수: (예시 카드만) 할인폭 + 연차 적음 + 직항 + 주말 + 출발 임박(30일 내)."""
     score = float(abs(min(d["discount_pct"] or 0, 0)))
@@ -550,7 +593,7 @@ def build() -> dict[str, str]:
         raise ValueError("표시할 특가가 0건입니다. 빌드를 중단합니다.")
     today = parse_dt(generated_at).date()
 
-    deals = [decorate(r, cfg, holidays, generated_at, today) for r in deals_raw]
+    deals = [decorate(r, cfg, holidays, generated_at, today) for r in dedupe_deals(deals_raw)]
     ids = [d["id"] for d in deals]
     if len(ids) != len(set(ids)):
         raise ValueError("중복된 deal id가 있습니다")
