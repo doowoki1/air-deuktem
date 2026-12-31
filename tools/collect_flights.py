@@ -84,7 +84,23 @@ def parse_myrealtrip(route, raw):
     if deals:
         prices=sorted(d["price_krw"] for d in deals); med=prices[len(prices)//2]
         for d in deals: d["avg_price_krw"]=max(med,d["price_krw"])
-    return deals[:5], _shape(raw)
+    return select_diverse(deals), _shape(raw)
+
+
+def select_diverse(deals, max_per_route=2):
+    """같은 노선 중복 제거: 최저가 1건 + 다른 달이면서 가격·날짜가 충분히 다른 1건만."""
+    deals=sorted(deals,key=lambda d:d["price_krw"])
+    if not deals: return []
+    picked=[deals[0]]
+    for d in deals[1:]:
+        if len(picked)>=max_per_route: break
+        first=picked[0]
+        dep=_date(d["depart_date"]); fdep=_date(first["depart_date"])
+        if dep and fdep and dep.strftime("%Y-%m")!=fdep.strftime("%Y-%m"):
+            price_gap=abs(d["price_krw"]-first["price_krw"])/first["price_krw"]
+            if price_gap>=0.05 or abs((dep-fdep).days)>=45:
+                picked.append(d)
+    return picked
 
 def fetch_travelpayouts(route, token, marker):
     month = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m")
@@ -124,21 +140,21 @@ def fetch_mcp_calendar(route):
     dep=(datetime.now(timezone(timedelta(hours=9)))+timedelta(days=14)).strftime("%Y-%m-%d")
     payload={"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"flightsFareCalendar",
       "arguments":{"from":route["from"],"to":route["to"],"departureDate":dep,"period":3,"international":True,"maxResults":20}}}
-    req=urllib.request.Request("https://mcp-servers.myrealtrip.com/mcp",
-      data=json.dumps(payload).encode(),
-      headers={"Content-Type":"application/json","Accept":"application/json, text/event-stream",
-               "Accept-Encoding":"gzip",
-               "User-Agent":"air-deuktem/1.0 (+https://doowoki1.github.io/air-deuktem/)"},method="POST")
-    import gzip
+    import gzip, time
     last=None
-    for _ in range(3):
+    for attempt in range(5):
+        req=urllib.request.Request("https://mcp-servers.myrealtrip.com/mcp",
+          data=json.dumps(payload).encode(),
+          headers={"Content-Type":"application/json","Accept":"application/json, text/event-stream",
+                   "Accept-Encoding":"gzip",
+                   "User-Agent":"air-deuktem/1.0 (+https://doowoki1.github.io/air-deuktem/)"},method="POST")
         try:
             with urllib.request.urlopen(req,timeout=60) as r:
                 raw=r.read()
                 if r.headers.get("Content-Encoding")=="gzip": raw=gzip.decompress(raw)
             body=raw.decode("utf-8","replace"); break
         except Exception as e:
-            last=e
+            last=e; time.sleep(2+attempt*2)
     else:
         raise last
     outer=json.loads(body)
@@ -169,7 +185,7 @@ def fetch_mcp_calendar(route):
     if deals:
         prices=sorted(d["price_krw"] for d in deals); med=prices[len(prices)//2]
         for d in deals: d["avg_price_krw"]=max(med,d["price_krw"])
-    return deals[:5]
+    return select_diverse(deals)
 
 def main():
     mrt_key = os.environ.get("MYREALTRIP_API_KEY", "")
@@ -198,6 +214,12 @@ def main():
                 errors.append(f"{route['label']}: 수집된 가격 없음")
         except Exception as e:
             errors.append(f"{route['label']}: {type(e).__name__} {e}")
+    seen=set(); uniq=[]
+    for d in deals:
+        k=(d.get("origin"),d.get("destination_code"),d.get("depart_date"),d.get("price_krw"))
+        if k in seen: continue
+        seen.add(k); uniq.append(d)
+    deals=uniq
     out = {"collected_at": now_kst(), "deals": deals, "errors": errors}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
