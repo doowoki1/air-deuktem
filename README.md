@@ -1,5 +1,7 @@
 # ✈️ 에어득템 (air-deuktem) v1
 
+**🔗 라이브 사이트:** [https://doowoki1.github.io/air-deuktem/](https://doowoki1.github.io/air-deuktem/)
+
 > **땡처리·특가 항공권 한눈에** — 득템(deuk-tem.co.kr)의 여행 버전.
 > 한국(인천·부산·청주·대구·제주) 출발 특가 항공권을 지역·출발월·가격·연차 조건으로 좁혀 보고,
 > 같은 날짜 호텔·현지 투어로 이어지는 정적 사이트입니다. (GitHub Pages 무료 배포 기준)
