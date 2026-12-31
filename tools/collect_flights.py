@@ -115,24 +115,87 @@ def fetch_travelpayouts(route, token, marker):
         })
     return deals
 
+AIRLINE_NAMES={"TW":"티웨이항공","ZE":"이스타항공","7C":"제주항공","LJ":"진에어","BX":"에어부산","KE":"대한항공","OZ":"아시아나항공","RS":"에어서울","YP":"에어프레미아","RF":"에어로케이","WE":"파라타항공","VZ":"타이 비엣젯","9G":"선라이즈항공"}
+CARD_NAMES={"LOTTE":"롯데카드","SHINHAN":"신한카드","HYUNDAI":"현대카드","KB":"KB국민카드","SAMSUNG":"삼성카드","HANA":"하나카드","WOORI":"우리카드","BC":"BC카드","NH":"NH농협카드"}
+def fetch_mcp_calendar(route):
+    # 공식 MCP 서버(인증 없음) flightsFareCalendar. 캘린더 가격은 사전 캐시 추정값이라
+    # 카드에 수집 시각과 출처를 표시하고 최종 가격은 판매처 확인으로 안내한다.
+    import http.client
+    dep=(datetime.now(timezone(timedelta(hours=9)))+timedelta(days=14)).strftime("%Y-%m-%d")
+    payload={"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"flightsFareCalendar",
+      "arguments":{"from":route["from"],"to":route["to"],"departureDate":dep,"period":3,"international":True,"maxResults":20}}}
+    req=urllib.request.Request("https://mcp-servers.myrealtrip.com/mcp",
+      data=json.dumps(payload).encode(),
+      headers={"Content-Type":"application/json","Accept":"application/json, text/event-stream",
+               "Accept-Encoding":"gzip",
+               "User-Agent":"air-deuktem/1.0 (+https://doowoki1.github.io/air-deuktem/)"},method="POST")
+    import gzip
+    last=None
+    for _ in range(3):
+        try:
+            with urllib.request.urlopen(req,timeout=60) as r:
+                raw=r.read()
+                if r.headers.get("Content-Encoding")=="gzip": raw=gzip.decompress(raw)
+            body=raw.decode("utf-8","replace"); break
+        except Exception as e:
+            last=e
+    else:
+        raise last
+    outer=json.loads(body)
+    text=outer["result"]["content"][0]["text"]
+    data=json.loads(text)
+    items=(data.get("result") or {}).get("items") or []
+    # 카드 조건 없는 가격 우선, 없으면 카드 조건을 출처에 명시
+    plain=[i for i in items if not i.get("cardCode")]
+    chosen=plain if plain else items
+    deals=[]
+    for it in chosen:
+        dep_d=_date(it.get("departureDate")); ret_d=_date(it.get("returnDate"))
+        price=it.get("totalPrice")
+        if not dep_d or not ret_d or not price: continue
+        code=str(it.get("airline") or "MRT").upper()[:3]
+        card=it.get("cardCode")
+        src="마이리얼트립 캘린더"
+        if card: src+=f" · {CARD_NAMES.get(str(card).upper(),str(card))} 조건"
+        deals.append({"id":f"mcp-{route['from'].lower()}-{route['to'].lower()}-{dep_d:%Y%m%d}",
+          "origin":route["from"],"destination_code":route["to"],"destination":route["destination"],
+          "destination_en":route["destination_en"],"country":route["country"],"region":route["region"],
+          "airline":AIRLINE_NAMES.get(code,code),"airline_code":code,
+          "depart_date":dep_d.isoformat(),"return_date":ret_d.isoformat(),
+          "nights":(ret_d-dep_d).days,"days":(ret_d-dep_d).days+1,"price_krw":int(price),
+          "direct":True,"baggage_included":False,
+          "source":src,"is_demo":False,"collected_at":now_kst()})
+    deals.sort(key=lambda d:d["price_krw"])
+    if deals:
+        prices=sorted(d["price_krw"] for d in deals); med=prices[len(prices)//2]
+        for d in deals: d["avg_price_krw"]=max(med,d["price_krw"])
+    return deals[:5]
+
 def main():
     mrt_key = os.environ.get("MYREALTRIP_API_KEY", "")
     tp_token = os.environ.get("TRAVELPAYOUTS_TOKEN", "")
     tp_marker = os.environ.get("TRAVELPAYOUTS_MARKER", "")
     deals, errors = [], []
-    if not mrt_key and not tp_token:
-        errors.append("API 키 없음: GitHub Secrets에 MYREALTRIP_API_KEY 또는 TRAVELPAYOUTS_TOKEN 등록 필요")
     for route in ROUTES:
         try:
+            parsed=[]
             if mrt_key:
-                raw = fetch_myrealtrip(route, mrt_key)
-                parsed, shape = parse_myrealtrip(route, raw)
-                if parsed:
-                    deals.extend(parsed)
-                else:
-                    errors.append(f"{route['label']}: 응답에서 날짜·가격 항목을 찾지 못함 shape={json.dumps(shape,ensure_ascii=False)[:800]}")
+                try:
+                    raw = fetch_myrealtrip(route, mrt_key)
+                    parsed, shape = parse_myrealtrip(route, raw)
+                    if not parsed:
+                        errors.append(f"{route['label']}: 파트너 API 응답에서 날짜·가격 항목을 찾지 못함 shape={json.dumps(shape,ensure_ascii=False)[:300]}")
+                except Exception as e:
+                    # 파트너 API가 403(HTML) 등으로 막히면 공식 MCP 캘린더로 대체
+                    errors.append(f"{route['label']}: 파트너 API 실패({str(e)[:120]}), MCP 캘린더로 대체")
+            if not parsed:
+                parsed=fetch_mcp_calendar(route)
+            if parsed:
+                deals.extend(parsed)
             elif tp_token:
                 deals.extend(fetch_travelpayouts(route, tp_token, tp_marker))
+            else:
+                errors.append(f"{route['label']}: 수집된 가격 없음")
         except Exception as e:
             errors.append(f"{route['label']}: {type(e).__name__} {e}")
     out = {"collected_at": now_kst(), "deals": deals, "errors": errors}
