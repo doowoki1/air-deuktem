@@ -1,0 +1,7 @@
+{
+  "collected_at": "2026-12-31T18:27+09:00",
+  "deals": [],
+  "errors": [
+    "API 키 없음: GitHub Secrets에 MYREALTRIP_API_KEY 또는 TRAVELPAYOUTS_TOKEN 등록 필요"
+  ]
+}
