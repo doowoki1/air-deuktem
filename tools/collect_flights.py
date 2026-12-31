@@ -192,6 +192,10 @@ def main():
     tp_token = os.environ.get("TRAVELPAYOUTS_TOKEN", "")
     tp_marker = os.environ.get("TRAVELPAYOUTS_MARKER", "")
     deals, errors = [], []
+    try:
+        prev_deals=json.load(open(OUT,encoding="utf-8")).get("deals",[])
+    except Exception:
+        prev_deals=[]
     for route in ROUTES:
         try:
             parsed=[]
@@ -214,12 +218,24 @@ def main():
                 errors.append(f"{route['label']}: 수집된 가격 없음")
         except Exception as e:
             errors.append(f"{route['label']}: {type(e).__name__} {e}")
+            deals.extend([d for d in prev_deals if d.get("origin")==route["from"] and d.get("destination_code")==route["to"]])
     seen=set(); uniq=[]
     for d in deals:
         k=(d.get("origin"),d.get("destination_code"),d.get("depart_date"),d.get("price_krw"))
         if k in seen: continue
         seen.add(k); uniq.append(d)
     deals=uniq
+    by_id={}
+    for d in deals:
+        k=d.get("id")
+        if k not in by_id or d["price_krw"]<by_id[k]["price_krw"]: by_id[k]=d
+    deals=sorted(by_id.values(), key=lambda d:(d["price_krw"], d["depart_date"]))
+    prev={d["id"]:d["price_krw"] for d in prev_deals}
+    for d in deals:
+        old_price=prev.get(d["id"])
+        d["is_new"]=old_price is None
+        d["prev_price_krw"]=old_price
+        d["price_change_krw"]=(d["price_krw"]-old_price) if old_price else None
     out = {"collected_at": now_kst(), "deals": deals, "errors": errors}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
