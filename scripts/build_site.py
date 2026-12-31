@@ -524,6 +524,12 @@ def build() -> dict[str, str]:
     seed = load_json(BASE_DIR / "data" / "flights.json")
     collected_path = BASE_DIR / "data" / "collected.json"
     collected = load_json(collected_path) if collected_path.exists() else None
+    if not (collected or {}).get("deals"):
+        api_path = BASE_DIR / "data" / "api-flights.json"
+        if api_path.exists():
+            api = load_json(api_path)
+            if api.get("deals"):
+                collected = {"generated_at": api.get("collected_at"), "deals": api["deals"]}
     cfg_raw = load_json(BASE_DIR / "config" / "affiliates.json")
     cfg = deeplinks.apply_env_overrides(cfg_raw)
     holidays = load_holidays()
