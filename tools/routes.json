@@ -394,5 +394,23 @@
     "destination_en": "Hong Kong",
     "country": "홍콩",
     "region": "china"
+  },
+  {
+    "from": "ICN",
+    "to": "PVG",
+    "label": "인천-상하이",
+    "destination": "상하이",
+    "destination_en": "Shanghai",
+    "country": "중국",
+    "region": "china"
+  },
+  {
+    "from": "ICN",
+    "to": "TAO",
+    "label": "인천-칭다오",
+    "destination": "칭다오",
+    "destination_en": "Qingdao",
+    "country": "중국",
+    "region": "china"
   }
 ]
