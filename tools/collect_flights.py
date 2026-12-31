@@ -139,7 +139,7 @@ def fetch_mcp_calendar(route):
     import http.client
     dep=(datetime.now(timezone(timedelta(hours=9)))+timedelta(days=14)).strftime("%Y-%m-%d")
     payload={"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"flightsFareCalendar",
-      "arguments":{"from":route["from"],"to":route["to"],"departureDate":dep,"period":3,"international":True,"maxResults":20}}}
+      "arguments":{"from":route["from"],"to":route["to"],"departureDate":dep,"period":3,"international":True,"maxResults":50}}}
     import gzip, time
     last=None
     for attempt in range(5):
@@ -161,9 +161,18 @@ def fetch_mcp_calendar(route):
     text=outer["result"]["content"][0]["text"]
     data=json.loads(text)
     items=(data.get("result") or {}).get("items") or []
-    # 카드 조건 없는 가격 우선, 없으면 카드 조건을 출처에 명시
-    plain=[i for i in items if not i.get("cardCode")]
-    chosen=plain if plain else items
+    # 최저가 카드사 기준: 같은 일정이면 카드 조건 유무와 관계없이 가장 낮은 가격을 고른다.
+    # (소스는 카드사별 가격을 따로 주지 않고 그 시점 최저가 1건만 주며, 대부분 롯데카드 조건이다.
+    #  cardCode 파라미터를 바꿔도 응답이 같음을 2026-12-31 확인. 동률이면 카드 조건 없는 쪽 우선.)
+    best={}
+    for i in items:
+        if not i.get("totalPrice"): continue
+        k=(i.get("departureDate"),i.get("returnDate"),i.get("airline"))
+        cur=best.get(k)
+        if cur is None or i["totalPrice"]<cur["totalPrice"] or (
+            i["totalPrice"]==cur["totalPrice"] and not i.get("cardCode") and cur.get("cardCode")):
+            best[k]=i
+    chosen=list(best.values())
     deals=[]
     for it in chosen:
         dep_d=_date(it.get("departureDate")); ret_d=_date(it.get("returnDate"))
@@ -180,7 +189,7 @@ def fetch_mcp_calendar(route):
           "depart_date":dep_d.isoformat(),"return_date":ret_d.isoformat(),
           "nights":(ret_d-dep_d).days,"days":(ret_d-dep_d).days+1,"price_krw":int(price),
           "direct":True,"baggage_included":False,
-          "source":src,"is_demo":False,"collected_at":now_kst()})
+          "source":src,"card":CARD_NAMES.get(str(card).upper(),str(card)) if card else None,"is_demo":False,"collected_at":now_kst()})
     deals.sort(key=lambda d:d["price_krw"])
     if deals:
         prices=sorted(d["price_krw"] for d in deals); med=prices[len(prices)//2]
