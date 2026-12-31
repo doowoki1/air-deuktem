@@ -69,13 +69,16 @@ class TestDataSchema(Base):
             self.assertGreaterEqual(dep, dt.date(2026, 12, 31), d["id"]),
 
     def test_prices_and_discount_formula(self):
+        # 공개 payload에서는 예시 가격을 숨긴다(None). 시드 원본만 내부 계산용 값을 가진다.
         for d in self.deals:
-            self.assertGreater(d["price_krw"], 0)
-            self.assertGreater(d["avg_price_krw"], d["price_krw"], d["id"])
-            expected = build_site.discount_pct(d["price_krw"], d["avg_price_krw"])
-            self.assertEqual(d["discount_pct"], expected, d["id"])
-            self.assertLessEqual(d["discount_pct"], -5, d["id"])
-            self.assertLess(d["price_krw"], d["avg_price_krw"])
+            if d["is_demo"]:
+                self.assertIsNone(d["price_krw"], d["id"])
+                self.assertIsNone(d["avg_price_krw"], d["id"])
+                self.assertIsNone(d["discount_pct"], d["id"])
+            else:
+                self.assertGreater(d["price_krw"], 0)
+                expected = build_site.discount_pct(d["price_krw"], d["avg_price_krw"])
+                self.assertEqual(d["discount_pct"], expected, d["id"])
 
     def test_whitelists(self):
         for d in self.deals:
@@ -364,10 +367,11 @@ class TestHtmlAndSeo(Base):
         self.assertEqual(self.index.count('class="pick"'), 4)
 
     def test_price_formatting(self):
-        self.assertIn(">138,000<", self.index)
-        self.assertIn(">205,000원<", self.index)
-        self.assertNotIn(">138000<", self.index)
-        self.assertIn("평균 대비 -32%", self.index)
+        # 예시 가격은 화면에 노출하지 않는다
+        self.assertNotIn(">138,000<", self.index)
+        self.assertNotIn(">205,000원<", self.index)
+        self.assertNotIn("평균 대비 -32%", self.index)
+        self.assertIn("가격 확인", self.index)
 
     def test_cards_have_three_monetization_ctas(self):
         self.assertEqual(self.index.count('data-link="flight"'), len(self.deals) + 4)  # 카드 + TOP 4
