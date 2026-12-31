@@ -72,7 +72,7 @@
 
     <ul class="hero-stats" aria-label="현재 데이터 요약">
       <li><b class="num" id="stat-count">%%STAT_COUNT%%</b><span>모아둔 특가</span></li>
-      <li><b class="num" id="stat-max-discount">%%STAT_MAX_DISCOUNT%%</b><span>최대 할인율</span></li>
+      <li><b class="num" id="stat-live-count">%%STAT_LIVE_COUNT%%</b><span>실제 수집 가격</span></li>
       <li><b class="num" id="stat-zero-leave">%%STAT_ZERO_LEAVE%%</b><span>연차 0일 일정</span></li>
     </ul>
   </div>
@@ -88,7 +88,6 @@
       <button type="button" class="preset" data-preset="weekend-short">⚡ 주말 짧게 · 2박 이하 <span class="cnt" data-cnt="weekend-short">·</span></button>
       <button type="button" class="preset" data-preset="longhaul-leave3">🌍 장거리 · 연차 3일 이하 <span class="cnt" data-cnt="longhaul-leave3">·</span></button>
       <button type="button" class="preset" data-preset="soon14">🧳 2주 안에 떠나기 <span class="cnt" data-cnt="soon14">·</span></button>
-      <button type="button" class="preset" data-preset="discount10">📉 평균보다 10% 이상 싸게 <span class="cnt" data-cnt="discount10">·</span></button>
     </div>
   </section>
 
@@ -145,7 +144,6 @@
         <label class="sort-box">정렬
           <select id="sort" aria-label="정렬 기준">
             <option value="price">최저가순</option>
-            <option value="discount">할인율순</option>
             <option value="depart">출발 임박순</option>
           </select>
         </label>
@@ -155,8 +153,8 @@
 
   <section class="top-picks" aria-labelledby="top-title">
     <div class="sec-head">
-      <h2 id="top-title">🔥 지금 눈여겨볼 TOP 특가</h2>
-      <p>할인율·연차 적음·출발 임박·주말 포함·직항을 합친 참고 점수로 지역별 한 곳씩 골라요</p>
+      <h2 id="top-title">🔥 실제 가격 TOP 3</h2>
+      <p>실제 수집 가격에서 같은 노선 수집 평균 대비 할인폭·실제 가격·노선 인기도·연차/주말/직항으로 골랐어요</p>
     </div>
     <div class="top-strip" id="top-strip">
       %%TOP_PICKS%%
@@ -194,8 +192,8 @@
     <div class="guide-grid">
       <article class="guide-card">
         <span class="g-ico">📉</span>
-        <h3>평균 대비 -N%</h3>
-        <p>같은 노선·같은 박수 일정의 <b>최근 30일 평소 가격</b>과 비교한 비율이에요. 평소보다 5% 이상 쌀 때만 배지를 붙이고, 10% 이상 싸면 “진짜 특가”로 따로 모아 볼 수 있어요.</p>
+        <h3>실제 수집 가격</h3>
+        <p>실제 수집 카드는 <b>수집 시점의 왕복 가격</b>을 그대로 보여 줘요. 최근 30일 운임 이력이 아직 없어 ‘평소 평균’이나 할인율은 표시하지 않아요.</p>
       </article>
       <article class="guide-card">
         <span class="g-ico">🗓️</span>
@@ -209,8 +207,8 @@
       </article>
       <article class="guide-card">
         <span class="g-ico">🧪</span>
-        <h3>예시 데이터 표시</h3>
-        <p>지금 화면의 가격이 <b>예시 데이터</b> 배지로 표시돼 있으면 실제 운임이 아닌 미리보기 값이에요. 공식 제휴 API·공개 피드가 연결되면 실제 수집 가격으로 바뀌고 배지도 사라져요.</p>
+        <h3>실제 수집 가격</h3>
+        <p>모든 카드는 출처와 갱신 시각이 표시된 실제 수집 가격이에요. 카드 조건이 붙은 가격은 출처에 조건을 함께 표시해요.</p>
       </article>
     </div>
 

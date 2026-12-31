@@ -52,5 +52,77 @@
     "destination_en": "Taipei",
     "country": "대만",
     "region": "china"
+  },
+  {
+    "from": "ICN",
+    "to": "FUK",
+    "label": "인천-후쿠오카",
+    "destination": "후쿠오카",
+    "destination_en": "Fukuoka",
+    "country": "일본",
+    "region": "japan"
+  },
+  {
+    "from": "PUS",
+    "to": "FUK",
+    "label": "부산-후쿠오카",
+    "destination": "후쿠오카",
+    "destination_en": "Fukuoka",
+    "country": "일본",
+    "region": "japan"
+  },
+  {
+    "from": "ICN",
+    "to": "OKA",
+    "label": "인천-오키나와",
+    "destination": "오키나와",
+    "destination_en": "Okinawa",
+    "country": "일본",
+    "region": "japan"
+  },
+  {
+    "from": "ICN",
+    "to": "HKG",
+    "label": "인천-홍콩",
+    "destination": "홍콩",
+    "destination_en": "Hong Kong",
+    "country": "홍콩",
+    "region": "china"
+  },
+  {
+    "from": "ICN",
+    "to": "SGN",
+    "label": "인천-호치민",
+    "destination": "호치민",
+    "destination_en": "Ho Chi Minh",
+    "country": "베트남",
+    "region": "southeast-asia"
+  },
+  {
+    "from": "ICN",
+    "to": "HAN",
+    "label": "인천-하노이",
+    "destination": "하노이",
+    "destination_en": "Hanoi",
+    "country": "베트남",
+    "region": "southeast-asia"
+  },
+  {
+    "from": "ICN",
+    "to": "CEB",
+    "label": "인천-세부",
+    "destination": "세부",
+    "destination_en": "Cebu",
+    "country": "필리핀",
+    "region": "southeast-asia"
+  },
+  {
+    "from": "PUS",
+    "to": "DAD",
+    "label": "부산-다낭",
+    "destination": "다낭",
+    "destination_en": "Da Nang",
+    "country": "베트남",
+    "region": "southeast-asia"
   }
 ]

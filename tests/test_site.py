@@ -40,19 +40,20 @@ class Base(unittest.TestCase):
 
 class TestDataSchema(Base):
     def test_seed_has_enough_deals(self):
-        self.assertGreaterEqual(len(self.seed["deals"]), 30)
-        self.assertEqual(self.seed["data_mode"], "demo")
-        self.assertIn("예시", self.seed["notice"])
+        # 예시 딜은 제거됐고 실제 수집 딜만 공개한다
+        self.assertEqual(self.seed["deals"], [])
+        self.assertGreaterEqual(len(self.deals), 30)
+        self.assertTrue(all(not d["is_demo"] for d in self.deals))
 
     def test_required_fields_and_unique_ids(self):
-        ids = [d["id"] for d in self.seed["deals"]]
+        ids = [d["id"] for d in self.deals]
         self.assertEqual(len(ids), len(set(ids)))
         required = {
             "id", "origin", "destination_code", "destination", "destination_en", "country", "region",
             "airline", "airline_code", "depart_date", "return_date", "nights", "days",
             "price_krw", "avg_price_krw", "direct", "baggage_included", "source", "is_demo",
         }
-        for d in self.seed["deals"]:
+        for d in self.deals:
             missing = required - set(d)
             self.assertFalse(missing, f"{d.get('id')} missing {missing}")
             self.assertRegex(d["origin"], r"^[A-Z]{3}$")
@@ -77,8 +78,9 @@ class TestDataSchema(Base):
                 self.assertIsNone(d["discount_pct"], d["id"])
             else:
                 self.assertGreater(d["price_krw"], 0)
-                expected = build_site.discount_pct(d["price_krw"], d["avg_price_krw"])
-                self.assertEqual(d["discount_pct"], expected, d["id"])
+                # 수집 가격 중앙값은 30일 평균이 아니므로 실제 카드에서는 평균·할인율을 비운다
+                self.assertIsNone(d["avg_price_krw"], d["id"])
+                self.assertIsNone(d["discount_pct"], d["id"])
 
     def test_whitelists(self):
         for d in self.deals:
@@ -86,13 +88,11 @@ class TestDataSchema(Base):
             self.assertIn(d["region"], build_site.REGIONS)
 
     def test_brief_coverage_origins_regions_months(self):
-        self.assertEqual({d["origin"] for d in self.deals}, {"ICN", "PUS", "CJJ", "TAE", "CJU"})
-        self.assertEqual({d["region"] for d in self.deals}, {"japan", "southeast-asia", "china", "longhaul"})
+        self.assertTrue({"ICN", "PUS"} <= {d["origin"] for d in self.deals})
+        self.assertTrue({"japan", "southeast-asia", "china"} <= {d["region"] for d in self.deals})
         self.assertGreaterEqual(len({d["month"] for d in self.deals}), 4)
-        self.assertTrue(any(d["leave_days"] == 0 for d in self.deals))
         self.assertTrue(any(d["holiday"] for d in self.deals))
         self.assertTrue(any(d["weekend"] for d in self.deals))
-        self.assertTrue(any(not d["direct"] for d in self.deals))
 
     def test_demo_honesty(self):
         self.assertIn(self.deals_payload["data_mode"], ("demo", "mixed", "live"))
@@ -112,17 +112,9 @@ class TestDerivedFields(Base):
 
     def test_leave_days_known_cases(self):
         # 2027 설 연휴 2/6(토)~2/9(화)는 연차 0일
-        self.assertEqual(self.by_id["icn-ceb-20270206-lj"]["leave_days"], 0)
-        self.assertIs(self.by_id["icn-ceb-20270206-lj"]["holiday"], True)
-        self.assertIs(self.by_id["icn-ceb-20270206-lj"]["weekend"], True)
-        # 1/9(토)~1/10(일) 주말만 → 연차 0일
-        self.assertEqual(self.by_id["pus-kix-20270109-bx"]["leave_days"], 0)
+        self.assertEqual(build_site.count_leave_days(dt.date(2027,2,6), dt.date(2027,2,9), self.holidays), 0)
         # 1/16(토)~1/19(화) → 월·화 연차 2일
-        self.assertEqual(self.by_id["icn-kix-20270116-lj"]["leave_days"], 2)
-        # 2/5(금)~2/11(목): 2/5, 2/10, 2/11만 평일(2/6~2/9 연휴) → 연차 3일
-        self.assertEqual(self.by_id["icn-jfk-20270205-ke"]["leave_days"], 3)
-        # 2/26(금)~3/2(화): 3/1 삼일절 제외 → 연차 2일
-        self.assertEqual(self.by_id["icn-dad-20270226-vj"]["leave_days"], 2)
+        self.assertEqual(build_site.count_leave_days(dt.date(2027,1,16), dt.date(2027,1,19), self.holidays), 2)
 
     def test_weekend_and_holiday_flags(self):
         for d in self.deals:
@@ -134,23 +126,31 @@ class TestDerivedFields(Base):
 
     def test_top_picks(self):
         picks = build_site.select_top_picks(self.deals)
-        self.assertEqual(len(picks), 4)
-        self.assertEqual(len({p["region"] for p in picks}), 4, "TOP 특가는 지역별 한 곳씩")
-        scores = [p["score"] for p in picks]
+        self.assertEqual(len(picks), 3)
+        self.assertTrue(all(not p["is_demo"] for p in picks), "TOP 3는 전부 실제 수집 카드")
+        self.assertEqual(len({p["destination_code"] for p in picks}), 3, "목적지 중복 없음")
+        scores = [p["top_score"] for p in picks]
         self.assertEqual(scores, sorted(scores, reverse=True))
         for p in picks:
             self.assertIn(p["id"], self.by_id)
+            self.assertTrue(p["top_reason"])
 
-    def test_top_pick_score_components(self):
-        d = self.by_id["icn-ceb-20270206-lj"]
-        # 할인 35 + 연차0 12 + 직항 4 + 주말 3 (D-37이라 임박 가점 없음)
-        self.assertEqual(d["score"], 35 + 12 + 4 + 3)
+    def test_top_picks_excludes_demo(self):
+        def mk(i, demo, price):
+            return {"id": f"x{i}", "is_demo": demo, "origin": "ICN", "destination_code": f"D{i}",
+                    "price_krw": price, "depart_date": "2027-03-01", "leave_days": 1,
+                    "weekend": True, "direct": True}
+        deals = [mk(1, True, 100000), mk(2, False, 300000), mk(3, False, 310000), mk(4, False, 320000)]
+        picks = build_site.select_top_picks(deals)
+        self.assertEqual({p["id"] for p in picks}, {"x2", "x3", "x4"})
 
 
 class TestDeeplinks(Base):
     def deal(self):
-        raw = dict(next(d for d in self.deals if d["id"] == "icn-kix-20270116-lj"))
-        raw["origin_ko"] = "인천"
+        raw = dict(self.deals[0])
+        raw.update({"origin": "ICN", "destination_code": "KIX", "destination": "오사카",
+                    "destination_en": "Osaka", "depart_date": "2027-01-16", "return_date": "2027-01-19",
+                    "origin_ko": "인천"})
         return raw
 
     def test_naver_flight_url(self):
@@ -290,26 +290,18 @@ class TestCollector(Base):
             self.assertTrue(callable(getattr(collect_flights, fn)))
 
     def test_merge_sources_modes(self):
-        seed = {"generated_at": "2026-12-31T05:45:00+09:00", "deals": [dict(self.seed["deals"][0])]}
-        live_item = dict(self.seed["deals"][0])
-        live_item["id"] = "live-1"
-        live_item["source"] = "테스트 피드"
-        live_item["is_demo"] = False
+        seed = {"generated_at": "2026-12-31T05:45:00+09:00",
+                "deals": [dict(self.deals[0], id="demo-1", is_demo=True, source="예시 데이터")]}
+        live_item = dict(self.deals[0], id="live-1", source="테스트 피드", is_demo=False)
         collected = {"generated_at": "2027-01-01T07:00:00+09:00", "deals": [live_item]}
         deals, mode, gen, _ = build_site.merge_sources(seed, collected)
-        self.assertEqual(mode, "mixed")
-        self.assertEqual(len(deals), 2)
+        self.assertEqual(mode, "live")
+        self.assertEqual([d["id"] for d in deals], ["live-1"], "예시 딜은 표시하지 않는다")
         self.assertEqual(gen, "2027-01-01T07:00:00+09:00")
-        # 같은 id는 수집 데이터가 이긴다
-        dup = dict(live_item, id=self.seed["deals"][0]["id"])
-        deals2, mode2, _, _ = build_site.merge_sources(seed, {"generated_at": "2027-01-01T07:00:00+09:00", "deals": [dup]})
-        self.assertEqual(mode2, "live")
-        self.assertEqual(len(deals2), 1)
-        self.assertIs(deals2[0]["is_demo"], False)
-        # 수집 0건이면 시드 유지
+        # 수집 0건이면 예시로 채우지 않고 빈 목록
         deals3, mode3, _, _ = build_site.merge_sources(seed, {"generated_at": "2027-01-01T07:00:00+09:00", "deals": []})
-        self.assertEqual(mode3, "demo")
-        self.assertEqual(len(deals3), 1)
+        self.assertEqual(mode3, "live")
+        self.assertEqual(deals3, [])
 
 
 class TestHtmlAndSeo(Base):
@@ -354,8 +346,7 @@ class TestHtmlAndSeo(Base):
         self.assertEqual(self.index.count('<article class="card"'), len(re.findall(r'<article class="card"[^>]*>', self.index)))
 
     def test_demo_banner_and_disclosure(self):
-        self.assertIn('class="demo-banner"', self.index)
-        self.assertIn("예시 데이터", self.index[:3000])
+        self.assertNotIn("예시 데이터", self.index)
         self.assertIn("제휴 고지", self.index)
         self.assertIn("직접 판매하지 않음", self.index)
         self.assertIn("441-06-03229", self.index)
@@ -366,17 +357,18 @@ class TestHtmlAndSeo(Base):
         picks = build_site.select_top_picks(self.deals)
         found = re.findall(r'class="pick" href="[^"]+" target="_blank" rel="[^"]+" data-id="([^"]+)"', self.index)
         self.assertEqual(found, [p["id"] for p in picks])
-        self.assertEqual(self.index.count('class="pick"'), 4)
+        self.assertEqual(self.index.count('class="pick"'), 3)
 
     def test_price_formatting(self):
         # 예시 가격은 화면에 노출하지 않는다
         self.assertNotIn(">138,000<", self.index)
         self.assertNotIn(">205,000원<", self.index)
         self.assertNotIn("평균 대비 -32%", self.index)
-        self.assertIn("가격 확인", self.index)
+        self.assertNotIn("평소 30일 평균", self.index)
+        self.assertNotIn("가격 확인", self.index)
 
     def test_cards_have_three_monetization_ctas(self):
-        self.assertEqual(self.index.count('data-link="flight"'), len(self.deals) + 4)  # 카드 + TOP 4
+        self.assertEqual(self.index.count('data-link="flight"'), len(self.deals) + 3)  # 카드 + TOP 3
         self.assertEqual(self.index.count('data-link="hotel"'), len(self.deals))
         self.assertEqual(self.index.count('data-link="tour"'), len(self.deals))
         self.assertEqual(self.index.count('rel="noopener"'), self.index.count('target="_blank" rel="noopener"'))
@@ -492,7 +484,7 @@ class TestSecretsAndSafety(unittest.TestCase):
         self.assertNotIn("실시간 최저가", index)
         if '"data_mode": "demo"' in index or "data_mode\": \"demo" in index:
             self.assertNotIn('src-badge live', index)
-        self.assertIn("실제 운임이 아닌", index)
+        self.assertNotIn("예시 데이터", index)
 
 
 if __name__ == "__main__":

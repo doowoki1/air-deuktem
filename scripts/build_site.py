@@ -34,7 +34,7 @@ import deeplinks  # noqa: E402
 
 KST = ZoneInfo("Asia/Seoul")
 PAGE_SIZE = 12
-TOP_PICK_COUNT = 4
+TOP_PICK_COUNT = 3
 
 REGIONS = {
     "japan": "일본",
@@ -75,7 +75,7 @@ TITLE = "에어득템 — 땡처리·특가 항공권 한눈에 | 출발지·지
 OG_TITLE = "에어득템 — 땡처리·특가 항공권 한눈에"
 DESC = (
     "땡처리·특가 항공권을 출발지·지역·출발월·가격·연차 조건으로 한눈에 비교하는 무료 항공권 특가 모음. "
-    "인천·부산·청주·대구·제주 출발, 평균 대비 할인율과 연차 일수까지 표시합니다."
+    "인천·부산·청주·대구·제주 출발, 실제 수집 가격과 연차 일수까지 표시합니다."
 )
 
 FAQS = [
@@ -85,11 +85,11 @@ FAQS = [
     },
     {
         "q": "지금 보이는 가격은 실제 가격인가요?",
-        "a": "카드에 <b>‘예시 데이터’</b> 배지가 붙어 있으면 실제 운임이 아닌 화면 미리보기용 예시 값입니다. 공식 제휴 API·공개 피드가 연결되면 카드마다 출처와 갱신 시각이 표시된 실제 수집 가격으로 바뀝니다. 어느 경우든 최종 금액은 판매처 예약 화면에서 확인하세요.",
+        "a": "네, 카드마다 출처와 갱신 시각이 표시된 실제 수집 가격입니다. 카드 조건이 붙은 가격은 출처에 조건을 함께 표시합니다. 어느 경우든 최종 금액은 판매처 예약 화면에서 확인하세요.",
     },
     {
-        "q": "‘평균 대비 -N%’는 어떻게 계산하나요?",
-        "a": "같은 노선·같은 박수 일정의 <b>최근 30일 평균 운임</b>과 지금 가격을 비교한 비율입니다. 평소보다 5% 이상 쌀 때만 배지가 붙고, 10% 이상 싸면 프리셋 ‘평균보다 10% 이상 싸게’로 모아 볼 수 있습니다.",
+        "q": "할인율은 왜 표시하지 않나요?",
+        "a": "실제 수집 카드는 수집 시점의 가격만 보여 줍니다. 같은 노선의 <b>최근 30일 운임 이력</b>이 아직 쌓이지 않아, 근거 없는 ‘평소 평균’이나 할인율은 표시하지 않습니다. 이력이 쌓이면 그때 비교 값을 붙이겠습니다.",
     },
     {
         "q": "‘연차 N일’은 어떻게 계산하나요?",
@@ -225,31 +225,22 @@ def merge_sources(seed: dict, collected: dict | None) -> tuple[list[dict], str, 
 
     반환: (deals, data_mode, generated_at, sources)
     """
-    deals = [dict(d) for d in seed.get("deals", [])]
-    mode = "demo" if deals else "live"
+    # 예시(시드) 딜은 표시하지 않는다. 실제 수집 가격만 공개한다.
     generated_at = seed.get("generated_at")
-    for d in seed.get("deals", []):
-        d.setdefault("collected_at", seed.get("generated_at"))
-
-    live = [dict(d) for d in (collected or {}).get("deals", [])]
-    if live:
-        for d in live:
-            d.setdefault("collected_at", collected.get("generated_at"))
-            d["is_demo"] = False
-            if not d.get("source"):
-                raise ValueError(f"수집 데이터 {d.get('id')!r}에 source가 없습니다")
-        live_ids = {d["id"] for d in live}
-        demo = [d for d in deals if d["id"] not in live_ids]
-        deals = live + demo
-        mode = "mixed" if demo else "live"
-        if collected.get("generated_at"):
-            generated_at = collected["generated_at"]
-    return deals, mode, generated_at, ([d["source"] for d in deals])
+    live = [dict(d) for d in (collected or {}).get("deals", []) if not d.get("is_demo")]
+    for d in live:
+        d.setdefault("collected_at", (collected or {}).get("generated_at") or (collected or {}).get("collected_at"))
+        d["is_demo"] = False
+        if not d.get("source"):
+            raise ValueError(f"수집 데이터 {d.get('id')!r}에 source가 없습니다")
+    if collected and (collected.get("generated_at") or collected.get("collected_at")):
+        generated_at = collected.get("generated_at") or collected.get("collected_at")
+    return live, "live", generated_at, ([d["source"] for d in live])
 
 
 def value_score(d: dict) -> float:
-    """TOP 특가 참고 점수: 할인폭 + 연차 적음 + 직항 + 주말 + 출발 임박(30일 내)."""
-    score = float(abs(min(d["discount_pct"], 0)))
+    """TOP 특가 참고 점수: (예시 카드만) 할인폭 + 연차 적음 + 직항 + 주말 + 출발 임박(30일 내)."""
+    score = float(abs(min(d["discount_pct"] or 0, 0)))
     score += {0: 12, 1: 8, 2: 4}.get(d["leave_days"], 0)
     if d["direct"]:
         score += 4
@@ -260,27 +251,46 @@ def value_score(d: dict) -> float:
     return round(score, 2)
 
 
+# 노선 인기도 가중치: 한국 출발 수요가 큰 목적지일수록 높다(오사카·도쿄·후쿠오카·다낭 등).
+ROUTE_POPULARITY = {"KIX": 10, "NRT": 10, "HND": 10, "FUK": 9, "DAD": 9, "BKK": 8,
+                    "TPE": 8, "OKA": 7, "CEB": 7, "SGN": 6, "HAN": 6, "HKG": 6}
+
+def top3_score(d: dict, route_median: float) -> tuple[float, str]:
+    """실제 TOP 3 선정 점수와 근거 문구.
+
+    기준: ① 같은 노선 수집 가격 평균 대비 할인폭(최대 30점)
+          ② 실제 가격 자체가 낮을수록(25만 원 이하 15점 → 60만 원 이상 0점)
+          ③ 노선 인기도(최대 10점) ④ 연차 적음·주말·직항(최대 15점)
+    """
+    below = max(0.0, (route_median - d["price_krw"]) / route_median * 100) if route_median else 0.0
+    score = min(below, 30.0)
+    score += max(0.0, min(15.0, (600000 - d["price_krw"]) / 350000 * 15))
+    score += ROUTE_POPULARITY.get(d.get("destination_code", ""), 4)
+    score += {0: 8, 1: 5, 2: 2}.get(d.get("leave_days", 3), 0)
+    if d.get("weekend"): score += 4
+    if d.get("direct"): score += 3
+    reason = f"같은 노선 수집 평균 {fmt_price(int(route_median))}원보다 {below:.0f}% 저렴" if below >= 1 else "실제 가격·노선 인기도 기준"
+    return round(score, 2), reason
+
 def select_top_picks(deals: list[dict], n: int = TOP_PICK_COUNT, max_per_region: int = 1) -> list[dict]:
-    """점수순으로 뽑되 지역이 한쪽에 몰리지 않게 지역별 상한을 둔다(부족하면 완화)."""
-    ordered = sorted(deals, key=lambda d: (-d["score"], d["price_krw"], d["depart_date"], d["id"]))
-    picked: list[dict] = []
-    picked_ids: set[str] = set()
-    for limit in (max_per_region, 2, n):
-        counts: dict[str, int] = {}
-        for d in picked:
-            counts[d["region"]] = counts.get(d["region"], 0) + 1
+    """실제 수집 데이터에서만 TOP 3를 고른다. 목적지가 겹치지 않게 한다."""
+    live = [d for d in deals if not d["is_demo"] and d.get("price_krw")]
+    by_route: dict[tuple, list[int]] = {}
+    for d in live:
+        by_route.setdefault((d["origin"], d["destination_code"]), []).append(d["price_krw"])
+    medians = {k: sum(prices) / len(prices) for k, prices in by_route.items()}
+    for d in live:
+        d["top_score"], d["top_reason"] = top3_score(d, medians[(d["origin"], d["destination_code"])])
+    ordered = sorted(live, key=lambda d: (-d["top_score"], d["price_krw"], d["depart_date"], d["id"]))
+    picked, seen_dest = [], set()
+    for d in ordered:
+        if d["destination_code"] in seen_dest: continue
+        picked.append(d); seen_dest.add(d["destination_code"])
+        if len(picked) >= n: break
+    if len(picked) < n:  # 목적지가 부족하면 남은 실제 카드로 채운다
         for d in ordered:
-            if len(picked) >= n:
-                break
-            if d["id"] in picked_ids:
-                continue
-            if counts.get(d["region"], 0) >= limit:
-                continue
-            picked.append(d)
-            picked_ids.add(d["id"])
-            counts[d["region"]] = counts.get(d["region"], 0) + 1
-        if len(picked) >= n:
-            break
+            if d not in picked: picked.append(d)
+            if len(picked) >= n: break
     return picked[:n]
 
 
@@ -294,7 +304,9 @@ def decorate(raw: dict, cfg: dict, holidays: set[dt.date], generated_at: str, to
         "origin_name": ORIGINS[raw["origin"]],
         "region_name": REGIONS[raw["region"]],
         "month": raw["depart_date"][:7],
-        "discount_pct": discount_pct(raw["price_krw"], raw["avg_price_krw"]),
+        # 실제 수집 카드의 avg_price_krw는 수집 가격들의 중앙값이라 30일 평균이 아니다.
+        # 근거 없는 평균·할인율을 보이지 않도록 실제 카드에서는 비운다(예시 카드 내부 계산용으로만 유지).
+        "discount_pct": discount_pct(raw["price_krw"], raw["avg_price_krw"]) if raw["is_demo"] else None,
         "weekend": includes_weekend(dep, ret),
         "holiday": includes_holiday(dep, ret, holidays),
         "leave_days": count_leave_days(dep, ret, holidays),
@@ -304,6 +316,8 @@ def decorate(raw: dict, cfg: dict, holidays: set[dt.date], generated_at: str, to
         "updated_short": fmt_updated_short(updated_iso),
     })
     d.pop("collected_at", None)
+    if not raw["is_demo"]:
+        d["avg_price_krw"] = None
     deal_for_links = dict(d)
     deal_for_links["origin_ko"] = ORIGINS[raw["origin"]]
     links = deeplinks.build_links(deal_for_links, cfg)
@@ -331,8 +345,6 @@ def _rel(link: dict) -> str:
 
 def render_badges(d: dict) -> str:
     out = []
-    if not d["is_demo"] and d["discount_pct"] <= -5:
-        out.append(f'<span class="bd bd-disc">평균 대비 {d["discount_pct"]}%</span>')
     if d["weekend"]:
         out.append('<span class="bd bd-weekend">☀️ 주말포함</span>')
     if d["holiday"]:
@@ -367,7 +379,7 @@ def render_card(d: dict, hidden: bool = False) -> str:
     tour = L["tour"]
     return (
         f'<article class="card" data-id="{_e(d["id"])}" data-region="{_e(d["region"])}" data-origin="{_e(d["origin"])}" '
-        f'data-month="{_e(d["month"])}" data-price="{0 if d["is_demo"] else d["price_krw"]}" data-discount="{0 if d["is_demo"] else d["discount_pct"]}" '
+        f'data-month="{_e(d["month"])}" data-price="{0 if d["is_demo"] else d["price_krw"]}" data-discount="0" '
         f'data-depart="{_e(d["depart_date"])}" data-direct="{1 if d["direct"] else 0}" data-weekend="{1 if d["weekend"] else 0}" '
         f'data-holiday="{1 if d["holiday"] else 0}" data-leave="{d["leave_days"]}" data-nights="{d["nights"]}"{h}>'
         '<div class="card-top">'
@@ -383,8 +395,7 @@ def render_card(d: dict, hidden: bool = False) -> str:
         '<div class="price-row">'
         + ('<div><p class="price"><b>가격 확인</b></p><p class="price-meta">예시 일정 · 실제 운임은 판매처에서 확인</p></div>'
            '<p class="avg"><span>실제 수집 전</span></p>' if d["is_demo"] else
-           f'<div><p class="price"><b class="num">{fmt_price(d["price_krw"])}</b><span>원</span></p><p class="price-meta">성인 1인 왕복 · 세금 포함</p></div>'
-           f'<p class="avg"><span>평소 30일 평균</span><s class="num">{fmt_price(d["avg_price_krw"])}원</s></p>')
+           f'<div><p class="price"><b class="num">{fmt_price(d["price_krw"])}</b><span>원</span></p><p class="price-meta">성인 1인 왕복 · 세금 포함</p></div>')
         + '</div>'
         '<div class="card-meta">'
         f'<span class="src-badge {"demo" if d["is_demo"] else "live"}">{_e(d["source"])}</span>'
@@ -416,9 +427,9 @@ def render_pick(d: dict, rank: int) -> str:
     return (
         f'<a class="pick" href="{_e(flight["href"])}" target="_blank" rel="{_rel(flight)}" data-id="{_e(d["id"])}" data-link="flight">'
         f'<span class="pick-rank">TOP {rank} · {_e(d["region_name"])}</span>'
-        f'<span class="pick-disc">{"예시" if d["is_demo"] else str(d["discount_pct"]) + "%"}</span>'
+        f'<span class="pick-disc">{_e(d.get("top_reason", "실제 수집"))}</span>'
         f'<span class="pick-route">{_e(d["origin_name"])} → {_e(d["destination"])}'
-        f'<small>{_e(d["airline"])} · {d["nights"]}박 {d["days"]}일{" · 실제 운임은 판매처에서 확인" if d["is_demo"] else " · 평소 " + fmt_price(d["avg_price_krw"]) + "원"}</small></span>'
+        f'<small>{_e(d["airline"])} · {d["nights"]}박 {d["days"]}일{" · 실제 운임은 판매처에서 확인" if d["is_demo"] else ""}</small></span>'
         f'<span class="pick-dates">{md_weekday(d["depart_date"])} ~ {md_weekday(d["return_date"])}</span>'
         f'<span class="pick-tags">{"".join(tags)}</span>'
         f'{pick_price}'
@@ -555,8 +566,6 @@ def build() -> dict[str, str]:
     top = select_top_picks(deals)
     cards = "\n".join(render_card(d, hidden=(i >= PAGE_SIZE)) for i, d in enumerate(deals))
     picks = "\n".join(render_pick(d, i + 1) for i, d in enumerate(top))
-    live_discounts = [d["discount_pct"] for d in deals if not d["is_demo"]]
-    max_discount = min(live_discounts) if live_discounts else None
     zero_leave = sum(1 for d in deals if d["leave_days"] == 0)
 
     live_n = sum(1 for d in deals if not d["is_demo"])
@@ -583,8 +592,8 @@ def build() -> dict[str, str]:
 
     data_basis = (
         "가격은 수집 시점의 성인 1인 왕복·세금 포함 운임입니다. 위탁 수하물·좌석 지정·기내식 등 부가 요금은 포함되지 않습니다. "
-        "특가는 수시로 바뀌므로 결제 직전 판매처 화면의 최종 금액을 확인하세요. ‘평소 30일 평균’은 같은 노선·박수의 최근 30일 평균 운임이며, "
-        "‘예시 데이터’ 카드에서는 예시 값입니다. 좌석·연차 계산은 2027년 관공서 공휴일(월력요항) 기준입니다."
+        "특가는 수시로 바뀌므로 결제 직전 판매처 화면의 최종 금액을 확인하세요. 최근 30일 운임 이력이 아직 없어 ‘평소 평균’·할인율은 표시하지 않습니다. "
+        "좌석·연차 계산은 2027년 관공서 공휴일(월력요항) 기준입니다."
     )
     if mode == "demo":
         data_basis = "현재 모든 카드는 ‘예시 데이터’이며 실제 운임이 아닙니다. " + data_basis
@@ -607,7 +616,7 @@ def build() -> dict[str, str]:
         "DISCLOSURE": _e(cfg["disclosure"]),
         "DATA_BASIS_NOTE": _e(data_basis),
         "STAT_COUNT": str(len(deals)),
-        "STAT_MAX_DISCOUNT": f"{max_discount}%" if max_discount is not None else "—",
+        "STAT_LIVE_COUNT": str(live_n),
         "STAT_ZERO_LEAVE": str(zero_leave),
         "MONTH_CHIPS": render_month_chips(deals),
         "TOP_PICKS": picks,
