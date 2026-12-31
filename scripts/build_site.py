@@ -396,6 +396,15 @@ def render_badges(d: dict) -> str:
         out.append('<span class="bd bd-leave0">🗓️ 연차 0일</span>')
     else:
         out.append(f'<span class="bd bd-leave">🗓️ 연차 {d["leave_days"]}일</span>')
+    if d.get("is_new"):
+        out.append('<span class="bd bd-new">🆕 신규</span>')
+    ch=d.get("price_change_krw")
+    if isinstance(ch,int) and ch<0:
+        out.append(f'<span class="bd bd-drop">▼ {fmt_price(-ch)}원 하락</span>')
+    elif isinstance(ch,int) and ch>0:
+        out.append(f'<span class="bd bd-rise">▲ {fmt_price(ch)}원 상승</span>')
+    if d["origin"]!="ICN":
+        out.append('<span class="bd bd-local">지방 출발</span>')
     out.append('<span class="bd bd-direct">직항</span>' if d["direct"] else '<span class="bd bd-stop">경유</span>')
     out.append('<span class="bd bd-bag">수하물 포함</span>' if d["baggage_included"] else '<span class="bd bd-bag">수하물 별도</span>')
     return "".join(out)
