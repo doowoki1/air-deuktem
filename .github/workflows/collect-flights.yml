@@ -1,7 +1,7 @@
 name: 항공 운임 수집
 on:
   schedule:
-    - cron: "17 */6 * * *"   # 6시간마다 (GitHub schedule은 지연/드롭될 수 있음)
+    - cron: "17 */2 * * *"   # 2시간마다 (GitHub schedule은 지연/드롭될 수 있음)
   workflow_dispatch:
 permissions:
   contents: write
