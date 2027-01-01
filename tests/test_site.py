@@ -409,6 +409,10 @@ class TestHtmlAndSeo(Base):
         for rel in ("index.html", "privacy.html", "terms.html"):
             self.assertNotIn("%%", (BASE / rel).read_text(encoding="utf-8"), rel)
 
+    @unittest.skipIf(os.environ.get("GITHUB_ACTIONS") == "true",
+                     "배포 워크플로는 빌드 전에 테스트를 돌리고, 수집 워크플로가 "
+                     "data/api-flights.json만 커밋하므로 CI에서는 산출물이 항상 낡아 있다. "
+                     "배포 단계가 빌드를 다시 하므로 로컬에서만 대조한다.")
     def test_build_outputs_are_up_to_date(self):
         env_keys = ("TRIPCOM_ALLIANCE_ID", "TRIPCOM_SID", "MRT_AFFILIATE_ID", "MRT_AFFILIATE_PARAM",
                     "THREEAHEAD_AFFILIATE_ID", "AIR_DEUKTEM_BASE_URL")
