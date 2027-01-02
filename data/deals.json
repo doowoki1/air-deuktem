@@ -1,9 +1,9 @@
 {
- "generated_at": "2027-01-02T15:13+09:00",
+ "generated_at": "2027-01-02T22:46+09:00",
  "data_mode": "live",
  "deals": [
   {
-   "id": "mcp-icn-tao-20270217",
+   "id": "mcp-icn-tao-20270223",
    "origin": "ICN",
    "destination_code": "TAO",
    "destination": "칭다오",
@@ -12,15 +12,15 @@
    "region": "china",
    "airline": "진에어",
    "airline_code": "LJ",
-   "depart_date": "2027-02-17",
-   "return_date": "2027-02-19",
+   "depart_date": "2027-02-23",
+   "return_date": "2027-02-25",
    "nights": 2,
    "days": 3,
-   "price_krw": 185700,
+   "price_krw": 190300,
    "direct": true,
    "baggage_included": false,
-   "source": "마이리얼트립 캘린더",
-   "card": null,
+   "source": "마이리얼트립 캘린더 · IBK 조건",
+   "card": "IBK",
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": true,
@@ -34,18 +34,18 @@
    "holiday": false,
    "leave_days": 3,
    "airline_color": "#7DB928",
-   "dday": 46,
-   "updated_iso": "2027-01-02T15:13+09:00",
-   "updated_short": "01/02 15:13",
+   "dday": 52,
+   "updated_iso": "2027-01-02T22:46+09:00",
+   "updated_short": "01/02 22:46",
    "links": {
     "flight": {
-     "href": "https://flight.naver.com/flights/international/ICN-TAO-20270217/TAO-ICN-20270219?adult=1&child=0&infant=0&fareType=rt",
+     "href": "https://flight.naver.com/flights/international/ICN-TAO-20270223/TAO-ICN-20270225?adult=1&child=0&infant=0&fareType=rt",
      "provider": "naver",
      "provider_name": "네이버 항공권",
      "affiliate": false
     },
     "hotel": {
-     "href": "https://www.trip.com/hotels/list?city=tao&checkin=2027-02-17&checkout=2027-02-19&adults=2",
+     "href": "https://www.trip.com/hotels/list?city=tao&checkin=2027-02-23&checkout=2027-02-25&adults=2",
      "provider": "tripcom",
      "provider_name": "트립닷컴 호텔",
      "affiliate": false
@@ -60,33 +60,33 @@
      {
       "name": "네이버 항공권",
       "provider": "naver",
-      "href": "https://flight.naver.com/flights/international/ICN-TAO-20270217/TAO-ICN-20270219?adult=1&child=0&infant=0&fareType=rt",
+      "href": "https://flight.naver.com/flights/international/ICN-TAO-20270223/TAO-ICN-20270225?adult=1&child=0&infant=0&fareType=rt",
       "affiliate": false
      },
      {
       "name": "마이리얼트립 항공",
       "provider": "myrealtrip",
-      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=TAO&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%EC%B9%AD%EB%8B%A4%EC%98%A4&depctynm=&depctynm=&arrctycd=TAO&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%EC%B9%AD%EB%8B%A4%EC%98%A4&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270217&depdt=20270219&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
+      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=TAO&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%EC%B9%AD%EB%8B%A4%EC%98%A4&depctynm=&depctynm=&arrctycd=TAO&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%EC%B9%AD%EB%8B%A4%EC%98%A4&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270223&depdt=20270225&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
       "affiliate": false
      },
      {
       "name": "트립닷컴",
       "provider": "tripcom",
-      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=tao&ddate=2027-02-17&rdate=2027-02-19&triptype=rt&class=y&quantity=1",
+      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=tao&ddate=2027-02-23&rdate=2027-02-25&triptype=rt&class=y&quantity=1",
       "affiliate": false
      },
      {
       "name": "구글 항공권",
       "provider": "google",
-      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20TAO%20on%202027-02-17%20through%202027-02-19&hl=ko&curr=KRW",
+      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20TAO%20on%202027-02-23%20through%202027-02-25&hl=ko&curr=KRW",
       "affiliate": false
      }
     ]
    },
    "search": "인천 icn 칭다오 qingdao tao 중국 중국 진에어 lj 2027-02",
    "score": 4.0,
-   "top_score": 27.88,
-   "top_reason": "같은 노선 수집 평균 197,300원보다 6% 저렴"
+   "top_score": 27.63,
+   "top_reason": "같은 노선 수집 평균 201,650원보다 6% 저렴"
   },
   {
    "id": "mcp-cjj-kix-20270302",
@@ -121,8 +121,8 @@
    "leave_days": 3,
    "airline_color": "#1B6BFF",
    "dday": 59,
-   "updated_iso": "2027-01-02T15:12+09:00",
-   "updated_short": "01/02 15:12",
+   "updated_iso": "2027-01-02T22:45+09:00",
+   "updated_short": "01/02 22:45",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/CJJ-KIX-20270302/KIX-CJJ-20270304?adult=1&child=0&infant=0&fareType=rt",
@@ -171,8 +171,8 @@
    },
    "search": "청주 cjj 오사카 osaka kix 일본 일본 에어로케이 rf 2027-03",
    "score": 4.0,
-   "top_score": 28.0,
-   "top_reason": "실제 가격·노선 인기도 기준"
+   "top_score": 37.76,
+   "top_reason": "같은 노선 수집 평균 212,650원보다 10% 저렴"
   },
   {
    "id": "mcp-cju-tpe-20270222",
@@ -207,8 +207,8 @@
    "leave_days": 3,
    "airline_color": "#E6007E",
    "dday": 51,
-   "updated_iso": "2027-01-02T15:13+09:00",
-   "updated_short": "01/02 15:13",
+   "updated_iso": "2027-01-02T22:46+09:00",
+   "updated_short": "01/02 22:46",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/CJU-TPE-20270222/TPE-CJU-20270224?adult=1&child=0&infant=0&fareType=rt",
@@ -257,8 +257,8 @@
    },
    "search": "제주 cju 타이베이 taipei tpe 대만 중국 이스타항공 ze 2027-02",
    "score": 4.0,
-   "top_score": 33.3,
-   "top_reason": "같은 노선 수집 평균 224,600원보다 7% 저렴"
+   "top_score": 33.61,
+   "top_reason": "같은 노선 수집 평균 225,350원보다 8% 저렴"
   },
   {
    "id": "mcp-pus-fuk-20270320",
@@ -367,8 +367,8 @@
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
-   "prev_price_krw": 237500,
-   "price_change_krw": -4800,
+   "prev_price_krw": 232700,
+   "price_change_krw": 0,
    "origin_name": "제주",
    "region_name": "중국",
    "month": "2027-03",
@@ -378,8 +378,8 @@
    "leave_days": 1,
    "airline_color": "#7DB928",
    "dday": 62,
-   "updated_iso": "2027-01-02T15:13+09:00",
-   "updated_short": "01/02 15:13",
+   "updated_iso": "2027-01-02T22:46+09:00",
+   "updated_short": "01/02 22:46",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/CJU-HKG-20270305/HKG-CJU-20270307?adult=1&child=0&infant=0&fareType=rt",
@@ -445,7 +445,7 @@
    "return_date": "2027-03-11",
    "nights": 2,
    "days": 3,
-   "price_krw": 247600,
+   "price_krw": 244200,
    "direct": true,
    "baggage_included": false,
    "source": "마이리얼트립 캘린더 · IBK 조건",
@@ -453,8 +453,8 @@
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
-   "prev_price_krw": 244000,
-   "price_change_krw": 3600,
+   "prev_price_krw": 247600,
+   "price_change_krw": -3400,
    "origin_name": "인천",
    "region_name": "일본",
    "month": "2027-03",
@@ -464,8 +464,8 @@
    "leave_days": 3,
    "airline_color": "#FF6A00",
    "dday": 66,
-   "updated_iso": "2027-01-02T15:08+09:00",
-   "updated_short": "01/02 15:08",
+   "updated_iso": "2027-01-02T22:41+09:00",
+   "updated_short": "01/02 22:41",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-MYJ-20270309/MYJ-ICN-20270311?adult=1&child=0&infant=0&fareType=rt",
@@ -514,8 +514,8 @@
    },
    "search": "인천 icn 마쓰야마 matsuyama myj 일본 일본 제주항공 7c 2027-03",
    "score": 4.0,
-   "top_score": 32.26,
-   "top_reason": "같은 노선 수집 평균 275,900원보다 10% 저렴"
+   "top_score": 33.09,
+   "top_reason": "같은 노선 수집 평균 274,650원보다 11% 저렴"
   },
   {
    "id": "mcp-pus-ceb-20270302",
@@ -539,8 +539,8 @@
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
-   "prev_price_krw": 251900,
-   "price_change_krw": -100,
+   "prev_price_krw": 251800,
+   "price_change_krw": 0,
    "origin_name": "부산",
    "region_name": "동남아",
    "month": "2027-03",
@@ -550,8 +550,8 @@
    "leave_days": 3,
    "airline_color": "#1D5BA8",
    "dday": 59,
-   "updated_iso": "2027-01-02T15:11+09:00",
-   "updated_short": "01/02 15:11",
+   "updated_iso": "2027-01-02T22:44+09:00",
+   "updated_short": "01/02 22:44",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/PUS-CEB-20270302/CEB-PUS-20270304?adult=1&child=0&infant=0&fareType=rt",
@@ -620,8 +620,8 @@
    "price_krw": 262500,
    "direct": true,
    "baggage_included": false,
-   "source": "마이리얼트립 캘린더 · IBK 조건",
-   "card": "IBK",
+   "source": "마이리얼트립 캘린더 · 롯데카드 조건",
+   "card": "롯데카드",
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
@@ -636,8 +636,8 @@
    "leave_days": 3,
    "airline_color": "#FF6A00",
    "dday": 59,
-   "updated_iso": "2027-01-02T15:10+09:00",
-   "updated_short": "01/02 15:10",
+   "updated_iso": "2027-01-02T22:43+09:00",
+   "updated_short": "01/02 22:43",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/PUS-NRT-20270302/NRT-PUS-20270304?adult=1&child=0&infant=0&fareType=rt",
@@ -686,11 +686,11 @@
    },
    "search": "부산 pus 도쿄 tokyo nrt 일본 일본 제주항공 7c 2027-03",
    "score": 4.0,
-   "top_score": 42.42,
-   "top_reason": "같은 노선 수집 평균 308,650원보다 15% 저렴"
+   "top_score": 43.1,
+   "top_reason": "같은 노선 수집 평균 311,150원보다 16% 저렴"
   },
   {
-   "id": "mcp-icn-ngo-20270308",
+   "id": "mcp-icn-ngo-20270302",
    "origin": "ICN",
    "destination_code": "NGO",
    "destination": "나고야",
@@ -699,11 +699,11 @@
    "region": "japan",
    "airline": "진에어",
    "airline_code": "LJ",
-   "depart_date": "2027-03-08",
-   "return_date": "2027-03-10",
+   "depart_date": "2027-03-02",
+   "return_date": "2027-03-04",
    "nights": 2,
    "days": 3,
-   "price_krw": 265400,
+   "price_krw": 263700,
    "direct": true,
    "baggage_included": false,
    "source": "마이리얼트립 캘린더 · 롯데카드 조건",
@@ -721,18 +721,18 @@
    "holiday": false,
    "leave_days": 3,
    "airline_color": "#7DB928",
-   "dday": 65,
-   "updated_iso": "2027-01-02T15:07+09:00",
-   "updated_short": "01/02 15:07",
+   "dday": 59,
+   "updated_iso": "2027-01-02T22:40+09:00",
+   "updated_short": "01/02 22:40",
    "links": {
     "flight": {
-     "href": "https://flight.naver.com/flights/international/ICN-NGO-20270308/NGO-ICN-20270310?adult=1&child=0&infant=0&fareType=rt",
+     "href": "https://flight.naver.com/flights/international/ICN-NGO-20270302/NGO-ICN-20270304?adult=1&child=0&infant=0&fareType=rt",
      "provider": "naver",
      "provider_name": "네이버 항공권",
      "affiliate": false
     },
     "hotel": {
-     "href": "https://www.trip.com/hotels/list?city=ngo&checkin=2027-03-08&checkout=2027-03-10&adults=2",
+     "href": "https://www.trip.com/hotels/list?city=ngo&checkin=2027-03-02&checkout=2027-03-04&adults=2",
      "provider": "tripcom",
      "provider_name": "트립닷컴 호텔",
      "affiliate": false
@@ -747,36 +747,36 @@
      {
       "name": "네이버 항공권",
       "provider": "naver",
-      "href": "https://flight.naver.com/flights/international/ICN-NGO-20270308/NGO-ICN-20270310?adult=1&child=0&infant=0&fareType=rt",
+      "href": "https://flight.naver.com/flights/international/ICN-NGO-20270302/NGO-ICN-20270304?adult=1&child=0&infant=0&fareType=rt",
       "affiliate": false
      },
      {
       "name": "마이리얼트립 항공",
       "provider": "myrealtrip",
-      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=NGO&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%EB%82%98%EA%B3%A0%EC%95%BC&depctynm=&depctynm=&arrctycd=NGO&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%EB%82%98%EA%B3%A0%EC%95%BC&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270308&depdt=20270310&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
+      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=NGO&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%EB%82%98%EA%B3%A0%EC%95%BC&depctynm=&depctynm=&arrctycd=NGO&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%EB%82%98%EA%B3%A0%EC%95%BC&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270302&depdt=20270304&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
       "affiliate": false
      },
      {
       "name": "트립닷컴",
       "provider": "tripcom",
-      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=ngo&ddate=2027-03-08&rdate=2027-03-10&triptype=rt&class=y&quantity=1",
+      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=ngo&ddate=2027-03-02&rdate=2027-03-04&triptype=rt&class=y&quantity=1",
       "affiliate": false
      },
      {
       "name": "구글 항공권",
       "provider": "google",
-      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20NGO%20on%202027-03-08%20through%202027-03-10&hl=ko&curr=KRW",
+      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20NGO%20on%202027-03-02%20through%202027-03-04&hl=ko&curr=KRW",
       "affiliate": false
      }
     ]
    },
    "search": "인천 icn 나고야 nagoya ngo 일본 일본 진에어 lj 2027-03",
    "score": 4.0,
-   "top_score": 23.92,
-   "top_reason": "같은 노선 수집 평균 272,435원보다 3% 저렴"
+   "top_score": 24.32,
+   "top_reason": "같은 노선 수집 평균 271,585원보다 3% 저렴"
   },
   {
-   "id": "mcp-icn-pvg-20270316",
+   "id": "mcp-icn-pvg-20270309",
    "origin": "ICN",
    "destination_code": "PVG",
    "destination": "상하이",
@@ -785,11 +785,11 @@
    "region": "china",
    "airline": "이스타항공",
    "airline_code": "ZE",
-   "depart_date": "2027-03-16",
-   "return_date": "2027-03-18",
+   "depart_date": "2027-03-09",
+   "return_date": "2027-03-11",
    "nights": 2,
    "days": 3,
-   "price_krw": 274400,
+   "price_krw": 276000,
    "direct": true,
    "baggage_included": false,
    "source": "마이리얼트립 캘린더 · IBK 조건",
@@ -807,18 +807,18 @@
    "holiday": false,
    "leave_days": 3,
    "airline_color": "#E6007E",
-   "dday": 73,
-   "updated_iso": "2027-01-02T15:13+09:00",
-   "updated_short": "01/02 15:13",
+   "dday": 66,
+   "updated_iso": "2027-01-02T22:46+09:00",
+   "updated_short": "01/02 22:46",
    "links": {
     "flight": {
-     "href": "https://flight.naver.com/flights/international/ICN-PVG-20270316/PVG-ICN-20270318?adult=1&child=0&infant=0&fareType=rt",
+     "href": "https://flight.naver.com/flights/international/ICN-PVG-20270309/PVG-ICN-20270311?adult=1&child=0&infant=0&fareType=rt",
      "provider": "naver",
      "provider_name": "네이버 항공권",
      "affiliate": false
     },
     "hotel": {
-     "href": "https://www.trip.com/hotels/list?city=pvg&checkin=2027-03-16&checkout=2027-03-18&adults=2",
+     "href": "https://www.trip.com/hotels/list?city=pvg&checkin=2027-03-09&checkout=2027-03-11&adults=2",
      "provider": "tripcom",
      "provider_name": "트립닷컴 호텔",
      "affiliate": false
@@ -833,58 +833,58 @@
      {
       "name": "네이버 항공권",
       "provider": "naver",
-      "href": "https://flight.naver.com/flights/international/ICN-PVG-20270316/PVG-ICN-20270318?adult=1&child=0&infant=0&fareType=rt",
+      "href": "https://flight.naver.com/flights/international/ICN-PVG-20270309/PVG-ICN-20270311?adult=1&child=0&infant=0&fareType=rt",
       "affiliate": false
      },
      {
       "name": "마이리얼트립 항공",
       "provider": "myrealtrip",
-      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=PVG&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%EC%83%81%ED%95%98%EC%9D%B4&depctynm=&depctynm=&arrctycd=PVG&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%EC%83%81%ED%95%98%EC%9D%B4&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270316&depdt=20270318&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
+      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=PVG&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%EC%83%81%ED%95%98%EC%9D%B4&depctynm=&depctynm=&arrctycd=PVG&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%EC%83%81%ED%95%98%EC%9D%B4&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270309&depdt=20270311&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
       "affiliate": false
      },
      {
       "name": "트립닷컴",
       "provider": "tripcom",
-      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=pvg&ddate=2027-03-16&rdate=2027-03-18&triptype=rt&class=y&quantity=1",
+      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=pvg&ddate=2027-03-09&rdate=2027-03-11&triptype=rt&class=y&quantity=1",
       "affiliate": false
      },
      {
       "name": "구글 항공권",
       "provider": "google",
-      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20PVG%20on%202027-03-16%20through%202027-03-18&hl=ko&curr=KRW",
+      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20PVG%20on%202027-03-09%20through%202027-03-11&hl=ko&curr=KRW",
       "affiliate": false
      }
     ]
    },
    "search": "인천 icn 상하이 shanghai pvg 중국 중국 이스타항공 ze 2027-03",
    "score": 4.0,
-   "top_score": 27.37,
-   "top_reason": "같은 노선 수집 평균 293,200원보다 6% 저렴"
+   "top_score": 27.66,
+   "top_reason": "같은 노선 수집 평균 296,050원보다 7% 저렴"
   },
   {
-   "id": "mcp-icn-oka-20270302",
+   "id": "mcp-icn-oka-20270308",
    "origin": "ICN",
    "destination_code": "OKA",
    "destination": "오키나와",
    "destination_en": "Okinawa",
    "country": "일본",
    "region": "japan",
-   "airline": "이스타항공",
-   "airline_code": "ZE",
-   "depart_date": "2027-03-02",
-   "return_date": "2027-03-04",
+   "airline": "제주항공",
+   "airline_code": "7C",
+   "depart_date": "2027-03-08",
+   "return_date": "2027-03-10",
    "nights": 2,
    "days": 3,
-   "price_krw": 275200,
+   "price_krw": 279900,
    "direct": true,
    "baggage_included": false,
-   "source": "마이리얼트립 캘린더 · 롯데카드 조건",
-   "card": "롯데카드",
+   "source": "마이리얼트립 캘린더 · IBK 조건",
+   "card": "IBK",
    "is_demo": false,
    "avg_price_krw": null,
-   "is_new": false,
-   "prev_price_krw": 270400,
-   "price_change_krw": 4800,
+   "is_new": true,
+   "prev_price_krw": null,
+   "price_change_krw": null,
    "origin_name": "인천",
    "region_name": "일본",
    "month": "2027-03",
@@ -892,19 +892,19 @@
    "weekend": false,
    "holiday": false,
    "leave_days": 3,
-   "airline_color": "#E6007E",
-   "dday": 59,
-   "updated_iso": "2027-01-02T15:07+09:00",
-   "updated_short": "01/02 15:07",
+   "airline_color": "#FF6A00",
+   "dday": 65,
+   "updated_iso": "2027-01-02T22:40+09:00",
+   "updated_short": "01/02 22:40",
    "links": {
     "flight": {
-     "href": "https://flight.naver.com/flights/international/ICN-OKA-20270302/OKA-ICN-20270304?adult=1&child=0&infant=0&fareType=rt",
+     "href": "https://flight.naver.com/flights/international/ICN-OKA-20270308/OKA-ICN-20270310?adult=1&child=0&infant=0&fareType=rt",
      "provider": "naver",
      "provider_name": "네이버 항공권",
      "affiliate": false
     },
     "hotel": {
-     "href": "https://www.trip.com/hotels/list?city=oka&checkin=2027-03-02&checkout=2027-03-04&adults=2",
+     "href": "https://www.trip.com/hotels/list?city=oka&checkin=2027-03-08&checkout=2027-03-10&adults=2",
      "provider": "tripcom",
      "provider_name": "트립닷컴 호텔",
      "affiliate": false
@@ -919,33 +919,33 @@
      {
       "name": "네이버 항공권",
       "provider": "naver",
-      "href": "https://flight.naver.com/flights/international/ICN-OKA-20270302/OKA-ICN-20270304?adult=1&child=0&infant=0&fareType=rt",
+      "href": "https://flight.naver.com/flights/international/ICN-OKA-20270308/OKA-ICN-20270310?adult=1&child=0&infant=0&fareType=rt",
       "affiliate": false
      },
      {
       "name": "마이리얼트립 항공",
       "provider": "myrealtrip",
-      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=OKA&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%EC%98%A4%ED%82%A4%EB%82%98%EC%99%80&depctynm=&depctynm=&arrctycd=OKA&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%EC%98%A4%ED%82%A4%EB%82%98%EC%99%80&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270302&depdt=20270304&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
+      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=OKA&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%EC%98%A4%ED%82%A4%EB%82%98%EC%99%80&depctynm=&depctynm=&arrctycd=OKA&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%EC%98%A4%ED%82%A4%EB%82%98%EC%99%80&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270308&depdt=20270310&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
       "affiliate": false
      },
      {
       "name": "트립닷컴",
       "provider": "tripcom",
-      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=oka&ddate=2027-03-02&rdate=2027-03-04&triptype=rt&class=y&quantity=1",
+      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=oka&ddate=2027-03-08&rdate=2027-03-10&triptype=rt&class=y&quantity=1",
       "affiliate": false
      },
      {
       "name": "구글 항공권",
       "provider": "google",
-      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20OKA%20on%202027-03-02%20through%202027-03-04&hl=ko&curr=KRW",
+      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20OKA%20on%202027-03-08%20through%202027-03-10&hl=ko&curr=KRW",
       "affiliate": false
      }
     ]
    },
-   "search": "인천 icn 오키나와 okinawa oka 일본 일본 이스타항공 ze 2027-03",
+   "search": "인천 icn 오키나와 okinawa oka 일본 일본 제주항공 7c 2027-03",
    "score": 4.0,
-   "top_score": 27.71,
-   "top_reason": "같은 노선 수집 평균 286,050원보다 4% 저렴"
+   "top_score": 26.67,
+   "top_reason": "같은 노선 수집 평균 288,400원보다 3% 저렴"
   },
   {
    "id": "mcp-icn-mfm-20270209",
@@ -961,7 +961,7 @@
    "return_date": "2027-02-11",
    "nights": 2,
    "days": 3,
-   "price_krw": 288900,
+   "price_krw": 294300,
    "direct": true,
    "baggage_included": false,
    "source": "마이리얼트립 캘린더 · 롯데카드 조건",
@@ -969,8 +969,8 @@
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
-   "prev_price_krw": 289300,
-   "price_change_krw": -400,
+   "prev_price_krw": 288900,
+   "price_change_krw": 5400,
    "origin_name": "인천",
    "region_name": "중국",
    "month": "2027-02",
@@ -980,8 +980,8 @@
    "leave_days": 2,
    "airline_color": "#1B6BFF",
    "dday": 38,
-   "updated_iso": "2027-01-02T15:08+09:00",
-   "updated_short": "01/02 15:08",
+   "updated_iso": "2027-01-02T22:41+09:00",
+   "updated_short": "01/02 22:41",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-MFM-20270209/MFM-ICN-20270211?adult=1&child=0&infant=0&fareType=rt",
@@ -1030,8 +1030,8 @@
    },
    "search": "인천 icn 마카오 macau mfm 마카오 중국 nx nx 2027-02",
    "score": 8.0,
-   "top_score": 24.8,
-   "top_reason": "같은 노선 수집 평균 296,200원보다 2% 저렴"
+   "top_score": 25.48,
+   "top_reason": "같은 노선 수집 평균 304,600원보다 3% 저렴"
   },
   {
    "id": "mcp-icn-kmj-20270608",
@@ -1135,13 +1135,13 @@
    "price_krw": 303200,
    "direct": true,
    "baggage_included": false,
-   "source": "마이리얼트립 캘린더 · 롯데카드 조건",
-   "card": "롯데카드",
+   "source": "마이리얼트립 캘린더 · IBK 조건",
+   "card": "IBK",
    "is_demo": false,
    "avg_price_krw": null,
-   "is_new": true,
-   "prev_price_krw": null,
-   "price_change_krw": null,
+   "is_new": false,
+   "prev_price_krw": 303200,
+   "price_change_krw": 0,
    "origin_name": "부산",
    "region_name": "동남아",
    "month": "2027-03",
@@ -1151,8 +1151,8 @@
    "leave_days": 3,
    "airline_color": "#7DB928",
    "dday": 60,
-   "updated_iso": "2027-01-02T15:11+09:00",
-   "updated_short": "01/02 15:11",
+   "updated_iso": "2027-01-02T22:44+09:00",
+   "updated_short": "01/02 22:44",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/PUS-DAD-20270303/DAD-PUS-20270305?adult=1&child=0&infant=0&fareType=rt",
@@ -1226,8 +1226,8 @@
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
-   "prev_price_krw": 307300,
-   "price_change_krw": -3800,
+   "prev_price_krw": 303500,
+   "price_change_krw": 0,
    "origin_name": "인천",
    "region_name": "동남아",
    "month": "2027-03",
@@ -1237,8 +1237,8 @@
    "leave_days": 3,
    "airline_color": "#00A5E3",
    "dday": 65,
-   "updated_iso": "2027-01-02T15:09+09:00",
-   "updated_short": "01/02 15:09",
+   "updated_iso": "2027-01-02T22:42+09:00",
+   "updated_short": "01/02 22:42",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-CXR-20270308/CXR-ICN-20270310?adult=1&child=0&infant=0&fareType=rt",
@@ -1482,8 +1482,8 @@
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
-   "prev_price_krw": 338700,
-   "price_change_krw": -700,
+   "prev_price_krw": 338000,
+   "price_change_krw": 0,
    "origin_name": "인천",
    "region_name": "동남아",
    "month": "2027-03",
@@ -1493,8 +1493,8 @@
    "leave_days": 1,
    "airline_color": "#7DB928",
    "dday": 63,
-   "updated_iso": "2027-01-02T15:09+09:00",
-   "updated_short": "01/02 15:09",
+   "updated_iso": "2027-01-02T22:42+09:00",
+   "updated_short": "01/02 22:42",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-SGN-20270306/SGN-ICN-20270308?adult=1&child=0&infant=0&fareType=rt",
@@ -1568,8 +1568,8 @@
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
-   "prev_price_krw": 349500,
-   "price_change_krw": -1000,
+   "prev_price_krw": 348500,
+   "price_change_krw": 0,
    "origin_name": "부산",
    "region_name": "동남아",
    "month": "2027-01",
@@ -1579,8 +1579,8 @@
    "leave_days": 2,
    "airline_color": "#7DB928",
    "dday": 29,
-   "updated_iso": "2027-01-02T15:11+09:00",
-   "updated_short": "01/02 15:11",
+   "updated_iso": "2027-01-02T22:44+09:00",
+   "updated_short": "01/02 22:44",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/PUS-BKK-20270131/BKK-PUS-20270202?adult=1&child=0&infant=0&fareType=rt",
@@ -1739,8 +1739,8 @@
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
-   "prev_price_krw": 376500,
-   "price_change_krw": -7300,
+   "prev_price_krw": 369200,
+   "price_change_krw": 0,
    "origin_name": "인천",
    "region_name": "중국",
    "month": "2027-03",
@@ -1750,8 +1750,8 @@
    "leave_days": 3,
    "airline_color": "#E0362C",
    "dday": 67,
-   "updated_iso": "2027-01-02T15:08+09:00",
-   "updated_short": "01/02 15:08",
+   "updated_iso": "2027-01-02T22:41+09:00",
+   "updated_short": "01/02 22:41",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-KHH-20270310/KHH-ICN-20270312?adult=1&child=0&infant=0&fareType=rt",
@@ -1800,8 +1800,8 @@
    },
    "search": "인천 icn 가오슝 kaohsiung khh 대만 중국 티웨이항공 tw 2027-03",
    "score": 4.0,
-   "top_score": 20.54,
-   "top_reason": "같은 노선 수집 평균 383,200원보다 4% 저렴"
+   "top_score": 20.53,
+   "top_reason": "같은 노선 수집 평균 383,150원보다 4% 저렴"
   },
   {
    "id": "mcp-icn-cnx-20270608",
@@ -1836,8 +1836,8 @@
    "leave_days": 3,
    "airline_color": "#7DB928",
    "dday": 157,
-   "updated_iso": "2027-01-02T15:09+09:00",
-   "updated_short": "01/02 15:09",
+   "updated_iso": "2027-01-02T22:42+09:00",
+   "updated_short": "01/02 22:42",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-CNX-20270608/CNX-ICN-20270610?adult=1&child=0&infant=0&fareType=rt",
@@ -1911,8 +1911,8 @@
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
-   "prev_price_krw": 394400,
-   "price_change_krw": -1500,
+   "prev_price_krw": 392900,
+   "price_change_krw": 0,
    "origin_name": "인천",
    "region_name": "동남아",
    "month": "2027-02",
@@ -1922,8 +1922,8 @@
    "leave_days": 2,
    "airline_color": "#FF6A00",
    "dday": 47,
-   "updated_iso": "2027-01-02T15:10+09:00",
-   "updated_short": "01/02 15:10",
+   "updated_iso": "2027-01-02T22:43+09:00",
+   "updated_short": "01/02 22:43",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-SIN-20270218/SIN-ICN-20270220?adult=1&child=0&infant=0&fareType=rt",
@@ -2008,8 +2008,8 @@
    "leave_days": 1,
    "airline_color": "#0067A3",
    "dday": 153,
-   "updated_iso": "2027-01-02T15:09+09:00",
-   "updated_short": "01/02 15:09",
+   "updated_iso": "2027-01-02T22:42+09:00",
+   "updated_short": "01/02 22:42",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-HKT-20270604/HKT-ICN-20270606?adult=1&child=0&infant=0&fareType=rt",
@@ -2078,8 +2078,8 @@
    "price_krw": 480700,
    "direct": true,
    "baggage_included": false,
-   "source": "마이리얼트립 캘린더 · IBK 조건",
-   "card": "IBK",
+   "source": "마이리얼트립 캘린더 · 롯데카드 조건",
+   "card": "롯데카드",
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
@@ -2094,8 +2094,8 @@
    "leave_days": 1,
    "airline_color": "#1B6BFF",
    "dday": 21,
-   "updated_iso": "2027-01-02T15:10+09:00",
-   "updated_short": "01/02 15:10",
+   "updated_iso": "2027-01-02T22:43+09:00",
+   "updated_short": "01/02 22:43",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-KUL-20270123/KUL-ICN-20270125?adult=1&child=0&infant=0&fareType=rt",
@@ -2161,16 +2161,16 @@
    "return_date": "2027-03-24",
    "nights": 2,
    "days": 3,
-   "price_krw": 538300,
+   "price_krw": 537900,
    "direct": true,
    "baggage_included": false,
-   "source": "마이리얼트립 캘린더 · 롯데카드 조건",
-   "card": "롯데카드",
+   "source": "마이리얼트립 캘린더 · IBK 조건",
+   "card": "IBK",
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
-   "prev_price_krw": 538400,
-   "price_change_krw": -100,
+   "prev_price_krw": 538300,
+   "price_change_krw": -400,
    "origin_name": "인천",
    "region_name": "동남아",
    "month": "2027-03",
@@ -2180,8 +2180,8 @@
    "leave_days": 3,
    "airline_color": "#FF6A00",
    "dday": 79,
-   "updated_iso": "2027-01-02T15:10+09:00",
-   "updated_short": "01/02 15:10",
+   "updated_iso": "2027-01-02T22:43+09:00",
+   "updated_short": "01/02 22:43",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-DPS-20270322/DPS-ICN-20270324?adult=1&child=0&infant=0&fareType=rt",
@@ -2230,8 +2230,8 @@
    },
    "search": "인천 icn 발리 bali dps 인도네시아 동남아 제주항공 7c 2027-03",
    "score": 4.0,
-   "top_score": 12.07,
-   "top_reason": "같은 노선 수집 평균 551,700원보다 2% 저렴"
+   "top_score": 12.13,
+   "top_reason": "같은 노선 수집 평균 551,500원보다 2% 저렴"
   },
   {
    "id": "mcp-icn-tao-20270124",
@@ -2247,7 +2247,7 @@
    "return_date": "2027-01-26",
    "nights": 2,
    "days": 3,
-   "price_krw": 208900,
+   "price_krw": 213000,
    "direct": true,
    "baggage_included": false,
    "source": "마이리얼트립 캘린더 · IBK 조건",
@@ -2255,8 +2255,8 @@
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
-   "prev_price_krw": 213300,
-   "price_change_krw": -4400,
+   "prev_price_krw": 208900,
+   "price_change_krw": 4100,
    "origin_name": "인천",
    "region_name": "중국",
    "month": "2027-01",
@@ -2266,8 +2266,8 @@
    "leave_days": 2,
    "airline_color": "#7DB928",
    "dday": 22,
-   "updated_iso": "2027-01-02T15:13+09:00",
-   "updated_short": "01/02 15:13",
+   "updated_iso": "2027-01-02T22:46+09:00",
+   "updated_short": "01/02 22:46",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-TAO-20270124/TAO-ICN-20270126?adult=1&child=0&infant=0&fareType=rt",
@@ -2336,8 +2336,8 @@
    "price_krw": 223400,
    "direct": true,
    "baggage_included": false,
-   "source": "마이리얼트립 캘린더 · 롯데카드 조건",
-   "card": "롯데카드",
+   "source": "마이리얼트립 캘린더 · IBK 조건",
+   "card": "IBK",
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
@@ -2352,8 +2352,8 @@
    "leave_days": 3,
    "airline_color": "#E6007E",
    "dday": 59,
-   "updated_iso": "2027-01-02T15:10+09:00",
-   "updated_short": "01/02 15:10",
+   "updated_iso": "2027-01-02T22:43+09:00",
+   "updated_short": "01/02 22:43",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/PUS-KIX-20270302/KIX-PUS-20270304?adult=1&child=0&infant=0&fareType=rt",
@@ -2402,8 +2402,8 @@
    },
    "search": "부산 pus 오사카 osaka kix 일본 일본 이스타항공 ze 2027-03",
    "score": 4.0,
-   "top_score": 29.72,
-   "top_reason": "같은 노선 수집 평균 227,300원보다 2% 저렴"
+   "top_score": 29.61,
+   "top_reason": "같은 노선 수집 평균 227,050원보다 2% 저렴"
   },
   {
    "id": "mcp-cju-tpe-20270116",
@@ -2419,16 +2419,16 @@
    "return_date": "2027-01-18",
    "nights": 2,
    "days": 3,
-   "price_krw": 241000,
+   "price_krw": 242500,
    "direct": true,
    "baggage_included": false,
-   "source": "마이리얼트립 캘린더 · IBK 조건",
-   "card": "IBK",
+   "source": "마이리얼트립 캘린더 · 롯데카드 조건",
+   "card": "롯데카드",
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
-   "prev_price_krw": 246500,
-   "price_change_krw": -5500,
+   "prev_price_krw": 241000,
+   "price_change_krw": 1500,
    "origin_name": "제주",
    "region_name": "중국",
    "month": "2027-01",
@@ -2438,8 +2438,8 @@
    "leave_days": 1,
    "airline_color": "#7DB928",
    "dday": 14,
-   "updated_iso": "2027-01-02T15:13+09:00",
-   "updated_short": "01/02 15:13",
+   "updated_iso": "2027-01-02T22:46+09:00",
+   "updated_short": "01/02 22:46",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/CJU-TPE-20270116/TPE-CJU-20270118?adult=1&child=0&infant=0&fareType=rt",
@@ -2492,7 +2492,7 @@
    "top_reason": "실제 가격·노선 인기도 기준"
   },
   {
-   "id": "mcp-icn-fuk-20270622",
+   "id": "mcp-icn-fuk-20270706",
    "origin": "ICN",
    "destination_code": "FUK",
    "destination": "후쿠오카",
@@ -2501,40 +2501,40 @@
    "region": "japan",
    "airline": "티웨이항공",
    "airline_code": "TW",
-   "depart_date": "2027-06-22",
-   "return_date": "2027-06-24",
+   "depart_date": "2027-07-06",
+   "return_date": "2027-07-08",
    "nights": 2,
    "days": 3,
-   "price_krw": 221000,
+   "price_krw": 220200,
    "direct": true,
    "baggage_included": false,
    "source": "마이리얼트립 캘린더 · 롯데카드 조건",
    "card": "롯데카드",
    "is_demo": false,
    "avg_price_krw": null,
-   "is_new": false,
-   "prev_price_krw": 219500,
-   "price_change_krw": 1500,
+   "is_new": true,
+   "prev_price_krw": null,
+   "price_change_krw": null,
    "origin_name": "인천",
    "region_name": "일본",
-   "month": "2027-06",
+   "month": "2027-07",
    "discount_pct": null,
    "weekend": false,
    "holiday": false,
    "leave_days": 3,
    "airline_color": "#E0362C",
-   "dday": 171,
-   "updated_iso": "2027-01-02T15:07+09:00",
-   "updated_short": "01/02 15:07",
+   "dday": 185,
+   "updated_iso": "2027-01-02T22:40+09:00",
+   "updated_short": "01/02 22:40",
    "links": {
     "flight": {
-     "href": "https://flight.naver.com/flights/international/ICN-FUK-20270622/FUK-ICN-20270624?adult=1&child=0&infant=0&fareType=rt",
+     "href": "https://flight.naver.com/flights/international/ICN-FUK-20270706/FUK-ICN-20270708?adult=1&child=0&infant=0&fareType=rt",
      "provider": "naver",
      "provider_name": "네이버 항공권",
      "affiliate": false
     },
     "hotel": {
-     "href": "https://www.trip.com/hotels/list?city=fuk&checkin=2027-06-22&checkout=2027-06-24&adults=2",
+     "href": "https://www.trip.com/hotels/list?city=fuk&checkin=2027-07-06&checkout=2027-07-08&adults=2",
      "provider": "tripcom",
      "provider_name": "트립닷컴 호텔",
      "affiliate": false
@@ -2549,33 +2549,33 @@
      {
       "name": "네이버 항공권",
       "provider": "naver",
-      "href": "https://flight.naver.com/flights/international/ICN-FUK-20270622/FUK-ICN-20270624?adult=1&child=0&infant=0&fareType=rt",
+      "href": "https://flight.naver.com/flights/international/ICN-FUK-20270706/FUK-ICN-20270708?adult=1&child=0&infant=0&fareType=rt",
       "affiliate": false
      },
      {
       "name": "마이리얼트립 항공",
       "provider": "myrealtrip",
-      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=FUK&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4&depctynm=&depctynm=&arrctycd=FUK&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270622&depdt=20270624&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
+      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=FUK&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4&depctynm=&depctynm=&arrctycd=FUK&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270706&depdt=20270708&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
       "affiliate": false
      },
      {
       "name": "트립닷컴",
       "provider": "tripcom",
-      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=fuk&ddate=2027-06-22&rdate=2027-06-24&triptype=rt&class=y&quantity=1",
+      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=fuk&ddate=2027-07-06&rdate=2027-07-08&triptype=rt&class=y&quantity=1",
       "affiliate": false
      },
      {
       "name": "구글 항공권",
       "provider": "google",
-      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20FUK%20on%202027-06-22%20through%202027-06-24&hl=ko&curr=KRW",
+      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20FUK%20on%202027-07-06%20through%202027-07-08&hl=ko&curr=KRW",
       "affiliate": false
      }
     ]
    },
-   "search": "인천 icn 후쿠오카 fukuoka fuk 일본 일본 티웨이항공 tw 2027-06",
+   "search": "인천 icn 후쿠오카 fukuoka fuk 일본 일본 티웨이항공 tw 2027-07",
    "score": 4.0,
-   "top_score": 29.96,
-   "top_reason": "같은 노선 수집 평균 227,750원보다 3% 저렴"
+   "top_score": 31.22,
+   "top_reason": "같은 노선 수집 평균 229,900원보다 4% 저렴"
   },
   {
    "id": "mcp-pus-hkg-20270222",
@@ -2594,8 +2594,8 @@
    "price_krw": 243200,
    "direct": true,
    "baggage_included": false,
-   "source": "마이리얼트립 캘린더 · IBK 조건",
-   "card": "IBK",
+   "source": "마이리얼트립 캘린더 · KB국민카드 조건",
+   "card": "KB국민카드",
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
@@ -2610,8 +2610,8 @@
    "leave_days": 3,
    "airline_color": "#E6007E",
    "dday": 51,
-   "updated_iso": "2027-01-02T15:11+09:00",
-   "updated_short": "01/02 15:11",
+   "updated_iso": "2027-01-02T22:44+09:00",
+   "updated_short": "01/02 22:44",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/PUS-HKG-20270222/HKG-PUS-20270224?adult=1&child=0&infant=0&fareType=rt",
@@ -2677,7 +2677,7 @@
    "return_date": "2027-02-18",
    "nights": 2,
    "days": 3,
-   "price_krw": 304200,
+   "price_krw": 305100,
    "direct": true,
    "baggage_included": false,
    "source": "마이리얼트립 캘린더 · IBK 조건",
@@ -2685,8 +2685,8 @@
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
-   "prev_price_krw": 305300,
-   "price_change_krw": -1100,
+   "prev_price_krw": 304200,
+   "price_change_krw": 900,
    "origin_name": "인천",
    "region_name": "일본",
    "month": "2027-02",
@@ -2696,8 +2696,8 @@
    "leave_days": 3,
    "airline_color": "#FF6A00",
    "dday": 45,
-   "updated_iso": "2027-01-02T15:08+09:00",
-   "updated_short": "01/02 15:08",
+   "updated_iso": "2027-01-02T22:41+09:00",
+   "updated_short": "01/02 22:41",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-MYJ-20270216/MYJ-ICN-20270218?adult=1&child=0&infant=0&fareType=rt",
@@ -2746,7 +2746,7 @@
    },
    "search": "인천 icn 마쓰야마 matsuyama myj 일본 일본 제주항공 7c 2027-02",
    "score": 4.0,
-   "top_score": 19.68,
+   "top_score": 19.64,
    "top_reason": "실제 가격·노선 인기도 기준"
   },
   {
@@ -2782,8 +2782,8 @@
    "leave_days": 3,
    "airline_color": "#7DB928",
    "dday": 51,
-   "updated_iso": "2027-01-02T15:11+09:00",
-   "updated_short": "01/02 15:11",
+   "updated_iso": "2027-01-02T22:44+09:00",
+   "updated_short": "01/02 22:44",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/PUS-CEB-20270222/CEB-PUS-20270224?adult=1&child=0&infant=0&fareType=rt",
@@ -2836,7 +2836,7 @@
    "top_reason": "실제 가격·노선 인기도 기준"
   },
   {
-   "id": "mcp-icn-nrt-20270308",
+   "id": "mcp-icn-nrt-20270309",
    "origin": "ICN",
    "destination_code": "NRT",
    "destination": "도쿄",
@@ -2845,20 +2845,20 @@
    "region": "japan",
    "airline": "이스타항공",
    "airline_code": "ZE",
-   "depart_date": "2027-03-08",
-   "return_date": "2027-03-10",
+   "depart_date": "2027-03-09",
+   "return_date": "2027-03-11",
    "nights": 2,
    "days": 3,
-   "price_krw": 312900,
+   "price_krw": 310800,
    "direct": true,
    "baggage_included": false,
    "source": "마이리얼트립 캘린더 · 롯데카드 조건",
    "card": "롯데카드",
    "is_demo": false,
    "avg_price_krw": null,
-   "is_new": false,
-   "prev_price_krw": 317500,
-   "price_change_krw": -4600,
+   "is_new": true,
+   "prev_price_krw": null,
+   "price_change_krw": null,
    "origin_name": "인천",
    "region_name": "일본",
    "month": "2027-03",
@@ -2867,18 +2867,18 @@
    "holiday": false,
    "leave_days": 3,
    "airline_color": "#E6007E",
-   "dday": 65,
-   "updated_iso": "2027-01-02T15:07+09:00",
-   "updated_short": "01/02 15:07",
+   "dday": 66,
+   "updated_iso": "2027-01-02T22:40+09:00",
+   "updated_short": "01/02 22:40",
    "links": {
     "flight": {
-     "href": "https://flight.naver.com/flights/international/ICN-NRT-20270308/NRT-ICN-20270310?adult=1&child=0&infant=0&fareType=rt",
+     "href": "https://flight.naver.com/flights/international/ICN-NRT-20270309/NRT-ICN-20270311?adult=1&child=0&infant=0&fareType=rt",
      "provider": "naver",
      "provider_name": "네이버 항공권",
      "affiliate": false
     },
     "hotel": {
-     "href": "https://www.trip.com/hotels/list?city=nrt&checkin=2027-03-08&checkout=2027-03-10&adults=2",
+     "href": "https://www.trip.com/hotels/list?city=nrt&checkin=2027-03-09&checkout=2027-03-11&adults=2",
      "provider": "tripcom",
      "provider_name": "트립닷컴 호텔",
      "affiliate": false
@@ -2893,33 +2893,33 @@
      {
       "name": "네이버 항공권",
       "provider": "naver",
-      "href": "https://flight.naver.com/flights/international/ICN-NRT-20270308/NRT-ICN-20270310?adult=1&child=0&infant=0&fareType=rt",
+      "href": "https://flight.naver.com/flights/international/ICN-NRT-20270309/NRT-ICN-20270311?adult=1&child=0&infant=0&fareType=rt",
       "affiliate": false
      },
      {
       "name": "마이리얼트립 항공",
       "provider": "myrealtrip",
-      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=NRT&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%EB%8F%84%EC%BF%84&depctynm=&depctynm=&arrctycd=NRT&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%EB%8F%84%EC%BF%84&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270308&depdt=20270310&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
+      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=NRT&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%EB%8F%84%EC%BF%84&depctynm=&depctynm=&arrctycd=NRT&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%EB%8F%84%EC%BF%84&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270309&depdt=20270311&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
       "affiliate": false
      },
      {
       "name": "트립닷컴",
       "provider": "tripcom",
-      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=nrt&ddate=2027-03-08&rdate=2027-03-10&triptype=rt&class=y&quantity=1",
+      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=nrt&ddate=2027-03-09&rdate=2027-03-11&triptype=rt&class=y&quantity=1",
       "affiliate": false
      },
      {
       "name": "구글 항공권",
       "provider": "google",
-      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20NRT%20on%202027-03-08%20through%202027-03-10&hl=ko&curr=KRW",
+      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20NRT%20on%202027-03-09%20through%202027-03-11&hl=ko&curr=KRW",
       "affiliate": false
      }
     ]
    },
    "search": "인천 icn 도쿄 tokyo nrt 일본 일본 이스타항공 ze 2027-03",
    "score": 4.0,
-   "top_score": 26.75,
-   "top_reason": "같은 노선 수집 평균 317,500원보다 1% 저렴"
+   "top_score": 27.09,
+   "top_reason": "같은 노선 수집 평균 316,150원보다 2% 저렴"
   },
   {
    "id": "mcp-icn-ngo-20270224",
@@ -2942,9 +2942,9 @@
    "card": null,
    "is_demo": false,
    "avg_price_krw": null,
-   "is_new": true,
-   "prev_price_krw": null,
-   "price_change_krw": null,
+   "is_new": false,
+   "prev_price_krw": 279470,
+   "price_change_krw": 0,
    "origin_name": "인천",
    "region_name": "일본",
    "month": "2027-02",
@@ -2954,8 +2954,8 @@
    "leave_days": 3,
    "airline_color": "#E0362C",
    "dday": 53,
-   "updated_iso": "2027-01-02T15:07+09:00",
-   "updated_short": "01/02 15:07",
+   "updated_iso": "2027-01-02T22:40+09:00",
+   "updated_short": "01/02 22:40",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-NGO-20270224/NGO-ICN-20270226?adult=1&child=0&infant=0&fareType=rt",
@@ -3021,16 +3021,16 @@
    "return_date": "2027-02-24",
    "nights": 2,
    "days": 3,
-   "price_krw": 312000,
+   "price_krw": 316100,
    "direct": true,
    "baggage_included": false,
    "source": "마이리얼트립 캘린더 · IBK 조건",
    "card": "IBK",
    "is_demo": false,
    "avg_price_krw": null,
-   "is_new": true,
-   "prev_price_krw": null,
-   "price_change_krw": null,
+   "is_new": false,
+   "prev_price_krw": 312000,
+   "price_change_krw": 4100,
    "origin_name": "인천",
    "region_name": "중국",
    "month": "2027-02",
@@ -3040,8 +3040,8 @@
    "leave_days": 3,
    "airline_color": "#E6007E",
    "dday": 51,
-   "updated_iso": "2027-01-02T15:13+09:00",
-   "updated_short": "01/02 15:13",
+   "updated_iso": "2027-01-02T22:46+09:00",
+   "updated_short": "01/02 22:46",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-PVG-20270222/PVG-ICN-20270224?adult=1&child=0&infant=0&fareType=rt",
@@ -3090,7 +3090,7 @@
    },
    "search": "인천 icn 상하이 shanghai pvg 중국 중국 이스타항공 ze 2027-02",
    "score": 4.0,
-   "top_score": 19.34,
+   "top_score": 19.17,
    "top_reason": "실제 가격·노선 인기도 기준"
   },
   {
@@ -3114,9 +3114,9 @@
    "card": "IBK",
    "is_demo": false,
    "avg_price_krw": null,
-   "is_new": true,
-   "prev_price_krw": null,
-   "price_change_krw": null,
+   "is_new": false,
+   "prev_price_krw": 296900,
+   "price_change_krw": 0,
    "origin_name": "인천",
    "region_name": "일본",
    "month": "2027-02",
@@ -3126,8 +3126,8 @@
    "leave_days": 3,
    "airline_color": "#FF6A00",
    "dday": 30,
-   "updated_iso": "2027-01-02T15:07+09:00",
-   "updated_short": "01/02 15:07",
+   "updated_iso": "2027-01-02T22:40+09:00",
+   "updated_short": "01/02 22:40",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-OKA-20270201/OKA-ICN-20270203?adult=1&child=0&infant=0&fareType=rt",
@@ -3180,20 +3180,20 @@
    "top_reason": "실제 가격·노선 인기도 기준"
   },
   {
-   "id": "mcp-icn-mfm-20270302",
+   "id": "mcp-icn-mfm-20270131",
    "origin": "ICN",
    "destination_code": "MFM",
    "destination": "마카오",
    "destination_en": "Macau",
    "country": "마카오",
    "region": "china",
-   "airline": "티웨이항공",
-   "airline_code": "TW",
-   "depart_date": "2027-03-02",
-   "return_date": "2027-03-04",
+   "airline": "NX",
+   "airline_code": "NX",
+   "depart_date": "2027-01-31",
+   "return_date": "2027-02-02",
    "nights": 2,
    "days": 3,
-   "price_krw": 303500,
+   "price_krw": 314900,
    "direct": true,
    "baggage_included": false,
    "source": "마이리얼트립 캘린더 · IBK 조건",
@@ -3205,24 +3205,24 @@
    "price_change_krw": null,
    "origin_name": "인천",
    "region_name": "중국",
-   "month": "2027-03",
+   "month": "2027-01",
    "discount_pct": null,
-   "weekend": false,
+   "weekend": true,
    "holiday": false,
-   "leave_days": 3,
-   "airline_color": "#E0362C",
-   "dday": 59,
-   "updated_iso": "2027-01-02T15:08+09:00",
-   "updated_short": "01/02 15:08",
+   "leave_days": 2,
+   "airline_color": "#1B6BFF",
+   "dday": 29,
+   "updated_iso": "2027-01-02T22:41+09:00",
+   "updated_short": "01/02 22:41",
    "links": {
     "flight": {
-     "href": "https://flight.naver.com/flights/international/ICN-MFM-20270302/MFM-ICN-20270304?adult=1&child=0&infant=0&fareType=rt",
+     "href": "https://flight.naver.com/flights/international/ICN-MFM-20270131/MFM-ICN-20270202?adult=1&child=0&infant=0&fareType=rt",
      "provider": "naver",
      "provider_name": "네이버 항공권",
      "affiliate": false
     },
     "hotel": {
-     "href": "https://www.trip.com/hotels/list?city=mfm&checkin=2027-03-02&checkout=2027-03-04&adults=2",
+     "href": "https://www.trip.com/hotels/list?city=mfm&checkin=2027-01-31&checkout=2027-02-02&adults=2",
      "provider": "tripcom",
      "provider_name": "트립닷컴 호텔",
      "affiliate": false
@@ -3237,32 +3237,32 @@
      {
       "name": "네이버 항공권",
       "provider": "naver",
-      "href": "https://flight.naver.com/flights/international/ICN-MFM-20270302/MFM-ICN-20270304?adult=1&child=0&infant=0&fareType=rt",
+      "href": "https://flight.naver.com/flights/international/ICN-MFM-20270131/MFM-ICN-20270202?adult=1&child=0&infant=0&fareType=rt",
       "affiliate": false
      },
      {
       "name": "마이리얼트립 항공",
       "provider": "myrealtrip",
-      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=MFM&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%EB%A7%88%EC%B9%B4%EC%98%A4&depctynm=&depctynm=&arrctycd=MFM&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%EB%A7%88%EC%B9%B4%EC%98%A4&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270302&depdt=20270304&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
+      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=MFM&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%EB%A7%88%EC%B9%B4%EC%98%A4&depctynm=&depctynm=&arrctycd=MFM&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%EB%A7%88%EC%B9%B4%EC%98%A4&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270131&depdt=20270202&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
       "affiliate": false
      },
      {
       "name": "트립닷컴",
       "provider": "tripcom",
-      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=mfm&ddate=2027-03-02&rdate=2027-03-04&triptype=rt&class=y&quantity=1",
+      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=mfm&ddate=2027-01-31&rdate=2027-02-02&triptype=rt&class=y&quantity=1",
       "affiliate": false
      },
      {
       "name": "구글 항공권",
       "provider": "google",
-      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20MFM%20on%202027-03-02%20through%202027-03-04&hl=ko&curr=KRW",
+      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20MFM%20on%202027-01-31%20through%202027-02-02&hl=ko&curr=KRW",
       "affiliate": false
      }
     ]
    },
-   "search": "인천 icn 마카오 macau mfm 마카오 중국 티웨이항공 tw 2027-03",
-   "score": 4.0,
-   "top_score": 19.71,
+   "search": "인천 icn 마카오 macau mfm 마카오 중국 nx nx 2027-01",
+   "score": 16.0,
+   "top_score": 25.22,
    "top_reason": "실제 가격·노선 인기도 기준"
   },
   {
@@ -3372,8 +3372,8 @@
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
-   "prev_price_krw": 298300,
-   "price_change_krw": 26500,
+   "prev_price_krw": 324800,
+   "price_change_krw": 0,
    "origin_name": "부산",
    "region_name": "동남아",
    "month": "2027-02",
@@ -3383,8 +3383,8 @@
    "leave_days": 3,
    "airline_color": "#7DB928",
    "dday": 31,
-   "updated_iso": "2027-01-02T15:11+09:00",
-   "updated_short": "01/02 15:11",
+   "updated_iso": "2027-01-02T22:44+09:00",
+   "updated_short": "01/02 22:44",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/PUS-DAD-20270202/DAD-PUS-20270204?adult=1&child=0&infant=0&fareType=rt",
@@ -3469,8 +3469,8 @@
    "leave_days": 3,
    "airline_color": "#E0362C",
    "dday": 94,
-   "updated_iso": "2027-01-02T15:09+09:00",
-   "updated_short": "01/02 15:09",
+   "updated_iso": "2027-01-02T22:42+09:00",
+   "updated_short": "01/02 22:42",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-CXR-20270406/CXR-ICN-20270408?adult=1&child=0&infant=0&fareType=rt",
@@ -3709,13 +3709,13 @@
    "price_krw": 344600,
    "direct": true,
    "baggage_included": false,
-   "source": "마이리얼트립 캘린더 · 롯데카드 조건",
-   "card": "롯데카드",
+   "source": "마이리얼트립 캘린더 · IBK 조건",
+   "card": "IBK",
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
-   "prev_price_krw": 345300,
-   "price_change_krw": -700,
+   "prev_price_krw": 344600,
+   "price_change_krw": 0,
    "origin_name": "인천",
    "region_name": "동남아",
    "month": "2027-06",
@@ -3725,8 +3725,8 @@
    "leave_days": 1,
    "airline_color": "#1B6BFF",
    "dday": 154,
-   "updated_iso": "2027-01-02T15:09+09:00",
-   "updated_short": "01/02 15:09",
+   "updated_iso": "2027-01-02T22:42+09:00",
+   "updated_short": "01/02 22:42",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-SGN-20270605/SGN-ICN-20270607?adult=1&child=0&infant=0&fareType=rt",
@@ -3811,8 +3811,8 @@
    "leave_days": 3,
    "airline_color": "#7DB928",
    "dday": 52,
-   "updated_iso": "2027-01-02T15:11+09:00",
-   "updated_short": "01/02 15:11",
+   "updated_iso": "2027-01-02T22:44+09:00",
+   "updated_short": "01/02 22:44",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/PUS-BKK-20270223/BKK-PUS-20270225?adult=1&child=0&infant=0&fareType=rt",
@@ -3950,7 +3950,7 @@
    "top_reason": "실제 가격·노선 인기도 기준"
   },
   {
-   "id": "mcp-icn-khh-20270416",
+   "id": "mcp-icn-khh-20270423",
    "origin": "ICN",
    "destination_code": "KHH",
    "destination": "가오슝",
@@ -3959,20 +3959,20 @@
    "region": "china",
    "airline": "티웨이항공",
    "airline_code": "TW",
-   "depart_date": "2027-04-16",
-   "return_date": "2027-04-18",
+   "depart_date": "2027-04-23",
+   "return_date": "2027-04-25",
    "nights": 2,
    "days": 3,
-   "price_krw": 397200,
+   "price_krw": 397100,
    "direct": true,
    "baggage_included": false,
-   "source": "마이리얼트립 캘린더 · IBK 조건",
-   "card": "IBK",
+   "source": "마이리얼트립 캘린더 · 롯데카드 조건",
+   "card": "롯데카드",
    "is_demo": false,
    "avg_price_krw": null,
-   "is_new": false,
-   "prev_price_krw": 397200,
-   "price_change_krw": 0,
+   "is_new": true,
+   "prev_price_krw": null,
+   "price_change_krw": null,
    "origin_name": "인천",
    "region_name": "중국",
    "month": "2027-04",
@@ -3981,18 +3981,18 @@
    "holiday": false,
    "leave_days": 1,
    "airline_color": "#E0362C",
-   "dday": 104,
-   "updated_iso": "2027-01-02T15:08+09:00",
-   "updated_short": "01/02 15:08",
+   "dday": 111,
+   "updated_iso": "2027-01-02T22:41+09:00",
+   "updated_short": "01/02 22:41",
    "links": {
     "flight": {
-     "href": "https://flight.naver.com/flights/international/ICN-KHH-20270416/KHH-ICN-20270418?adult=1&child=0&infant=0&fareType=rt",
+     "href": "https://flight.naver.com/flights/international/ICN-KHH-20270423/KHH-ICN-20270425?adult=1&child=0&infant=0&fareType=rt",
      "provider": "naver",
      "provider_name": "네이버 항공권",
      "affiliate": false
     },
     "hotel": {
-     "href": "https://www.trip.com/hotels/list?city=khh&checkin=2027-04-16&checkout=2027-04-18&adults=2",
+     "href": "https://www.trip.com/hotels/list?city=khh&checkin=2027-04-23&checkout=2027-04-25&adults=2",
      "provider": "tripcom",
      "provider_name": "트립닷컴 호텔",
      "affiliate": false
@@ -4007,32 +4007,32 @@
      {
       "name": "네이버 항공권",
       "provider": "naver",
-      "href": "https://flight.naver.com/flights/international/ICN-KHH-20270416/KHH-ICN-20270418?adult=1&child=0&infant=0&fareType=rt",
+      "href": "https://flight.naver.com/flights/international/ICN-KHH-20270423/KHH-ICN-20270425?adult=1&child=0&infant=0&fareType=rt",
       "affiliate": false
      },
      {
       "name": "마이리얼트립 항공",
       "provider": "myrealtrip",
-      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=KHH&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%EA%B0%80%EC%98%A4%EC%8A%9D&depctynm=&depctynm=&arrctycd=KHH&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%EA%B0%80%EC%98%A4%EC%8A%9D&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270416&depdt=20270418&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
+      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=KHH&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%EA%B0%80%EC%98%A4%EC%8A%9D&depctynm=&depctynm=&arrctycd=KHH&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%EA%B0%80%EC%98%A4%EC%8A%9D&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270423&depdt=20270425&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
       "affiliate": false
      },
      {
       "name": "트립닷컴",
       "provider": "tripcom",
-      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=khh&ddate=2027-04-16&rdate=2027-04-18&triptype=rt&class=y&quantity=1",
+      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=khh&ddate=2027-04-23&rdate=2027-04-25&triptype=rt&class=y&quantity=1",
       "affiliate": false
      },
      {
       "name": "구글 항공권",
       "provider": "google",
-      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20KHH%20on%202027-04-16%20through%202027-04-18&hl=ko&curr=KRW",
+      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20KHH%20on%202027-04-23%20through%202027-04-25&hl=ko&curr=KRW",
       "affiliate": false
      }
     ]
    },
    "search": "인천 icn 가오슝 kaohsiung khh 대만 중국 티웨이항공 tw 2027-04",
    "score": 15.0,
-   "top_score": 24.69,
+   "top_score": 24.7,
    "top_reason": "실제 가격·노선 인기도 기준"
   },
   {
@@ -4068,8 +4068,8 @@
    "leave_days": 3,
    "airline_color": "#E0362C",
    "dday": 65,
-   "updated_iso": "2027-01-02T15:09+09:00",
-   "updated_short": "01/02 15:09",
+   "updated_iso": "2027-01-02T22:42+09:00",
+   "updated_short": "01/02 22:42",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-CNX-20270308/CNX-ICN-20270310?adult=1&child=0&infant=0&fareType=rt",
@@ -4142,9 +4142,9 @@
    "card": "IBK",
    "is_demo": false,
    "avg_price_krw": null,
-   "is_new": true,
-   "prev_price_krw": null,
-   "price_change_krw": null,
+   "is_new": false,
+   "prev_price_krw": 448900,
+   "price_change_krw": 0,
    "origin_name": "인천",
    "region_name": "동남아",
    "month": "2027-01",
@@ -4154,8 +4154,8 @@
    "leave_days": 2,
    "airline_color": "#FF6A00",
    "dday": 29,
-   "updated_iso": "2027-01-02T15:10+09:00",
-   "updated_short": "01/02 15:10",
+   "updated_iso": "2027-01-02T22:43+09:00",
+   "updated_short": "01/02 22:43",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-SIN-20270131/SIN-ICN-20270202?adult=1&child=0&infant=0&fareType=rt",
@@ -4208,7 +4208,7 @@
    "top_reason": "실제 가격·노선 인기도 기준"
   },
   {
-   "id": "mcp-icn-hkt-20270304",
+   "id": "mcp-icn-hkt-20270302",
    "origin": "ICN",
    "destination_code": "HKT",
    "destination": "푸켓",
@@ -4217,8 +4217,8 @@
    "region": "southeast-asia",
    "airline": "대한항공",
    "airline_code": "KE",
-   "depart_date": "2027-03-04",
-   "return_date": "2027-03-06",
+   "depart_date": "2027-03-02",
+   "return_date": "2027-03-04",
    "nights": 2,
    "days": 3,
    "price_krw": 455900,
@@ -4235,22 +4235,22 @@
    "region_name": "동남아",
    "month": "2027-03",
    "discount_pct": null,
-   "weekend": true,
+   "weekend": false,
    "holiday": false,
-   "leave_days": 2,
+   "leave_days": 3,
    "airline_color": "#0067A3",
-   "dday": 61,
-   "updated_iso": "2027-01-02T15:09+09:00",
-   "updated_short": "01/02 15:09",
+   "dday": 59,
+   "updated_iso": "2027-01-02T22:42+09:00",
+   "updated_short": "01/02 22:42",
    "links": {
     "flight": {
-     "href": "https://flight.naver.com/flights/international/ICN-HKT-20270304/HKT-ICN-20270306?adult=1&child=0&infant=0&fareType=rt",
+     "href": "https://flight.naver.com/flights/international/ICN-HKT-20270302/HKT-ICN-20270304?adult=1&child=0&infant=0&fareType=rt",
      "provider": "naver",
      "provider_name": "네이버 항공권",
      "affiliate": false
     },
     "hotel": {
-     "href": "https://www.trip.com/hotels/list?city=hkt&checkin=2027-03-04&checkout=2027-03-06&adults=2",
+     "href": "https://www.trip.com/hotels/list?city=hkt&checkin=2027-03-02&checkout=2027-03-04&adults=2",
      "provider": "tripcom",
      "provider_name": "트립닷컴 호텔",
      "affiliate": false
@@ -4265,32 +4265,32 @@
      {
       "name": "네이버 항공권",
       "provider": "naver",
-      "href": "https://flight.naver.com/flights/international/ICN-HKT-20270304/HKT-ICN-20270306?adult=1&child=0&infant=0&fareType=rt",
+      "href": "https://flight.naver.com/flights/international/ICN-HKT-20270302/HKT-ICN-20270304?adult=1&child=0&infant=0&fareType=rt",
       "affiliate": false
      },
      {
       "name": "마이리얼트립 항공",
       "provider": "myrealtrip",
-      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=HKT&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%ED%91%B8%EC%BC%93&depctynm=&depctynm=&arrctycd=HKT&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%ED%91%B8%EC%BC%93&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270304&depdt=20270306&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
+      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=HKT&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%ED%91%B8%EC%BC%93&depctynm=&depctynm=&arrctycd=HKT&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%ED%91%B8%EC%BC%93&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270302&depdt=20270304&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
       "affiliate": false
      },
      {
       "name": "트립닷컴",
       "provider": "tripcom",
-      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=hkt&ddate=2027-03-04&rdate=2027-03-06&triptype=rt&class=y&quantity=1",
+      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=hkt&ddate=2027-03-02&rdate=2027-03-04&triptype=rt&class=y&quantity=1",
       "affiliate": false
      },
      {
       "name": "구글 항공권",
       "provider": "google",
-      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20HKT%20on%202027-03-04%20through%202027-03-06&hl=ko&curr=KRW",
+      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20HKT%20on%202027-03-02%20through%202027-03-04&hl=ko&curr=KRW",
       "affiliate": false
      }
     ]
    },
    "search": "인천 icn 푸켓 phuket hkt 태국 동남아 대한항공 ke 2027-03",
-   "score": 11.0,
-   "top_score": 19.18,
+   "score": 4.0,
+   "top_score": 13.18,
    "top_reason": "실제 가격·노선 인기도 기준"
   },
   {
@@ -4326,8 +4326,8 @@
    "leave_days": 1,
    "airline_color": "#1B6BFF",
    "dday": 55,
-   "updated_iso": "2027-01-02T15:10+09:00",
-   "updated_short": "01/02 15:10",
+   "updated_iso": "2027-01-02T22:43+09:00",
+   "updated_short": "01/02 22:43",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-KUL-20270226/KUL-ICN-20270228?adult=1&child=0&infant=0&fareType=rt",
@@ -4400,9 +4400,9 @@
    "card": "롯데카드",
    "is_demo": false,
    "avg_price_krw": null,
-   "is_new": true,
-   "prev_price_krw": null,
-   "price_change_krw": null,
+   "is_new": false,
+   "prev_price_krw": 565100,
+   "price_change_krw": 0,
    "origin_name": "인천",
    "region_name": "동남아",
    "month": "2027-02",
@@ -4412,8 +4412,8 @@
    "leave_days": 3,
    "airline_color": "#FF6A00",
    "dday": 30,
-   "updated_iso": "2027-01-02T15:10+09:00",
-   "updated_short": "01/02 15:10",
+   "updated_iso": "2027-01-02T22:43+09:00",
+   "updated_short": "01/02 22:43",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-DPS-20270201/DPS-ICN-20270203?adult=1&child=0&infant=0&fareType=rt",
@@ -4466,49 +4466,49 @@
    "top_reason": "실제 가격·노선 인기도 기준"
   },
   {
-   "id": "mcp-icn-kix-20270302",
-   "origin": "ICN",
+   "id": "mcp-pus-kix-20270602",
+   "origin": "PUS",
    "destination_code": "KIX",
    "destination": "오사카",
    "destination_en": "Osaka",
    "country": "일본",
    "region": "japan",
-   "airline": "진에어",
-   "airline_code": "LJ",
-   "depart_date": "2027-03-02",
-   "return_date": "2027-03-04",
+   "airline": "티웨이항공",
+   "airline_code": "TW",
+   "depart_date": "2027-06-02",
+   "return_date": "2027-06-04",
    "nights": 2,
    "days": 3,
-   "price_krw": 226300,
+   "price_krw": 230700,
    "direct": true,
    "baggage_included": false,
    "source": "마이리얼트립 캘린더 · IBK 조건",
    "card": "IBK",
    "is_demo": false,
    "avg_price_krw": null,
-   "is_new": false,
-   "prev_price_krw": 228700,
-   "price_change_krw": -2400,
-   "origin_name": "인천",
+   "is_new": true,
+   "prev_price_krw": null,
+   "price_change_krw": null,
+   "origin_name": "부산",
    "region_name": "일본",
-   "month": "2027-03",
+   "month": "2027-06",
    "discount_pct": null,
    "weekend": false,
    "holiday": false,
    "leave_days": 3,
-   "airline_color": "#7DB928",
-   "dday": 59,
-   "updated_iso": "2027-01-02T15:07+09:00",
-   "updated_short": "01/02 15:07",
+   "airline_color": "#E0362C",
+   "dday": 151,
+   "updated_iso": "2027-01-02T22:43+09:00",
+   "updated_short": "01/02 22:43",
    "links": {
     "flight": {
-     "href": "https://flight.naver.com/flights/international/ICN-KIX-20270302/KIX-ICN-20270304?adult=1&child=0&infant=0&fareType=rt",
+     "href": "https://flight.naver.com/flights/international/PUS-KIX-20270602/KIX-PUS-20270604?adult=1&child=0&infant=0&fareType=rt",
      "provider": "naver",
      "provider_name": "네이버 항공권",
      "affiliate": false
     },
     "hotel": {
-     "href": "https://www.trip.com/hotels/list?city=kix&checkin=2027-03-02&checkout=2027-03-04&adults=2",
+     "href": "https://www.trip.com/hotels/list?city=kix&checkin=2027-06-02&checkout=2027-06-04&adults=2",
      "provider": "tripcom",
      "provider_name": "트립닷컴 호텔",
      "affiliate": false
@@ -4523,30 +4523,30 @@
      {
       "name": "네이버 항공권",
       "provider": "naver",
-      "href": "https://flight.naver.com/flights/international/ICN-KIX-20270302/KIX-ICN-20270304?adult=1&child=0&infant=0&fareType=rt",
+      "href": "https://flight.naver.com/flights/international/PUS-KIX-20270602/KIX-PUS-20270604?adult=1&child=0&infant=0&fareType=rt",
       "affiliate": false
      },
      {
       "name": "마이리얼트립 항공",
       "provider": "myrealtrip",
-      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=KIX&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%EC%98%A4%EC%82%AC%EC%B9%B4&depctynm=&depctynm=&arrctycd=KIX&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%EC%98%A4%EC%82%AC%EC%B9%B4&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270302&depdt=20270304&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
+      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=PUS&depctycd=KIX&depctycd=&depctycd=&depctynm=%EB%B6%80%EC%82%B0&depctynm=%EC%98%A4%EC%82%AC%EC%B9%B4&depctynm=&depctynm=&arrctycd=KIX&arrctycd=PUS&arrctycd=&arrctycd=&arrctynm=%EC%98%A4%EC%82%AC%EC%B9%B4&arrctynm=%EB%B6%80%EC%82%B0&arrctynm=&arrctynm=&depdt=20270602&depdt=20270604&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
       "affiliate": false
      },
      {
       "name": "트립닷컴",
       "provider": "tripcom",
-      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=kix&ddate=2027-03-02&rdate=2027-03-04&triptype=rt&class=y&quantity=1",
+      "href": "https://www.trip.com/flights/showfarefirst?dcity=pus&acity=kix&ddate=2027-06-02&rdate=2027-06-04&triptype=rt&class=y&quantity=1",
       "affiliate": false
      },
      {
       "name": "구글 항공권",
       "provider": "google",
-      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20KIX%20on%202027-03-02%20through%202027-03-04&hl=ko&curr=KRW",
+      "href": "https://www.google.com/travel/flights?q=Flights%20from%20PUS%20to%20KIX%20on%202027-06-02%20through%202027-06-04&hl=ko&curr=KRW",
       "affiliate": false
      }
     ]
    },
-   "search": "인천 icn 오사카 osaka kix 일본 일본 진에어 lj 2027-03",
+   "search": "부산 pus 오사카 osaka kix 일본 일본 티웨이항공 tw 2027-06",
    "score": 4.0,
    "top_score": 28.0,
    "top_reason": "실제 가격·노선 인기도 기준"
@@ -4568,8 +4568,8 @@
    "price_krw": 258500,
    "direct": true,
    "baggage_included": false,
-   "source": "마이리얼트립 캘린더 · 롯데카드 조건",
-   "card": "롯데카드",
+   "source": "마이리얼트립 캘린더 · IBK 조건",
+   "card": "IBK",
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
@@ -4584,8 +4584,8 @@
    "leave_days": 2,
    "airline_color": "#1B6BFF",
    "dday": 64,
-   "updated_iso": "2027-01-02T15:12+09:00",
-   "updated_short": "01/02 15:12",
+   "updated_iso": "2027-01-02T22:45+09:00",
+   "updated_short": "01/02 22:45",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/CJJ-TPE-20270307/TPE-CJJ-20270309?adult=1&child=0&infant=0&fareType=rt",
@@ -4670,8 +4670,8 @@
    "leave_days": 3,
    "airline_color": "#E0362C",
    "dday": 185,
-   "updated_iso": "2027-01-02T15:12+09:00",
-   "updated_short": "01/02 15:12",
+   "updated_iso": "2027-01-02T22:45+09:00",
+   "updated_short": "01/02 22:45",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/CJJ-FUK-20270706/FUK-CJJ-20270708?adult=1&child=0&infant=0&fareType=rt",
@@ -4740,8 +4740,8 @@
    "price_krw": 268100,
    "direct": true,
    "baggage_included": false,
-   "source": "마이리얼트립 캘린더 · KB국민카드 조건",
-   "card": "KB국민카드",
+   "source": "마이리얼트립 캘린더 · IBK 조건",
+   "card": "IBK",
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
@@ -4756,8 +4756,8 @@
    "leave_days": 3,
    "airline_color": "#E6007E",
    "dday": 65,
-   "updated_iso": "2027-01-02T15:11+09:00",
-   "updated_short": "01/02 15:11",
+   "updated_iso": "2027-01-02T22:44+09:00",
+   "updated_short": "01/02 22:44",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/PUS-HKG-20270308/HKG-PUS-20270310?adult=1&child=0&infant=0&fareType=rt",
@@ -4895,7 +4895,7 @@
    "top_reason": "실제 가격·노선 인기도 기준"
   },
   {
-   "id": "mcp-icn-nrt-20270510",
+   "id": "mcp-icn-nrt-20270704",
    "origin": "ICN",
    "destination_code": "NRT",
    "destination": "도쿄",
@@ -4904,15 +4904,15 @@
    "region": "japan",
    "airline": "이스타항공",
    "airline_code": "ZE",
-   "depart_date": "2027-05-10",
-   "return_date": "2027-05-12",
+   "depart_date": "2027-07-04",
+   "return_date": "2027-07-06",
    "nights": 2,
    "days": 3,
-   "price_krw": 322100,
+   "price_krw": 321500,
    "direct": true,
    "baggage_included": false,
-   "source": "마이리얼트립 캘린더 · IBK 조건",
-   "card": "IBK",
+   "source": "마이리얼트립 캘린더 · 롯데카드 조건",
+   "card": "롯데카드",
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": true,
@@ -4920,24 +4920,24 @@
    "price_change_krw": null,
    "origin_name": "인천",
    "region_name": "일본",
-   "month": "2027-05",
+   "month": "2027-07",
    "discount_pct": null,
-   "weekend": false,
+   "weekend": true,
    "holiday": false,
-   "leave_days": 3,
+   "leave_days": 2,
    "airline_color": "#E6007E",
-   "dday": 128,
-   "updated_iso": "2027-01-02T15:07+09:00",
-   "updated_short": "01/02 15:07",
+   "dday": 183,
+   "updated_iso": "2027-01-02T22:40+09:00",
+   "updated_short": "01/02 22:40",
    "links": {
     "flight": {
-     "href": "https://flight.naver.com/flights/international/ICN-NRT-20270510/NRT-ICN-20270512?adult=1&child=0&infant=0&fareType=rt",
+     "href": "https://flight.naver.com/flights/international/ICN-NRT-20270704/NRT-ICN-20270706?adult=1&child=0&infant=0&fareType=rt",
      "provider": "naver",
      "provider_name": "네이버 항공권",
      "affiliate": false
     },
     "hotel": {
-     "href": "https://www.trip.com/hotels/list?city=nrt&checkin=2027-05-10&checkout=2027-05-12&adults=2",
+     "href": "https://www.trip.com/hotels/list?city=nrt&checkin=2027-07-04&checkout=2027-07-06&adults=2",
      "provider": "tripcom",
      "provider_name": "트립닷컴 호텔",
      "affiliate": false
@@ -4952,32 +4952,32 @@
      {
       "name": "네이버 항공권",
       "provider": "naver",
-      "href": "https://flight.naver.com/flights/international/ICN-NRT-20270510/NRT-ICN-20270512?adult=1&child=0&infant=0&fareType=rt",
+      "href": "https://flight.naver.com/flights/international/ICN-NRT-20270704/NRT-ICN-20270706?adult=1&child=0&infant=0&fareType=rt",
       "affiliate": false
      },
      {
       "name": "마이리얼트립 항공",
       "provider": "myrealtrip",
-      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=NRT&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%EB%8F%84%EC%BF%84&depctynm=&depctynm=&arrctycd=NRT&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%EB%8F%84%EC%BF%84&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270510&depdt=20270512&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
+      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=NRT&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%EB%8F%84%EC%BF%84&depctynm=&depctynm=&arrctycd=NRT&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%EB%8F%84%EC%BF%84&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270704&depdt=20270706&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
       "affiliate": false
      },
      {
       "name": "트립닷컴",
       "provider": "tripcom",
-      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=nrt&ddate=2027-05-10&rdate=2027-05-12&triptype=rt&class=y&quantity=1",
+      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=nrt&ddate=2027-07-04&rdate=2027-07-06&triptype=rt&class=y&quantity=1",
       "affiliate": false
      },
      {
       "name": "구글 항공권",
       "provider": "google",
-      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20NRT%20on%202027-05-10%20through%202027-05-12&hl=ko&curr=KRW",
+      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20NRT%20on%202027-07-04%20through%202027-07-06&hl=ko&curr=KRW",
       "affiliate": false
      }
     ]
    },
-   "search": "인천 icn 도쿄 tokyo nrt 일본 일본 이스타항공 ze 2027-05",
-   "score": 4.0,
-   "top_score": 24.91,
+   "search": "인천 icn 도쿄 tokyo nrt 일본 일본 이스타항공 ze 2027-07",
+   "score": 11.0,
+   "top_score": 30.94,
    "top_reason": "실제 가격·노선 인기도 기준"
   },
   {
@@ -5087,8 +5087,8 @@
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
-   "prev_price_krw": 399100,
-   "price_change_krw": -1500,
+   "prev_price_krw": 397600,
+   "price_change_krw": 0,
    "origin_name": "인천",
    "region_name": "동남아",
    "month": "2027-03",
@@ -5098,8 +5098,8 @@
    "leave_days": 3,
    "airline_color": "#FF6A00",
    "dday": 66,
-   "updated_iso": "2027-01-02T15:09+09:00",
-   "updated_short": "01/02 15:09",
+   "updated_iso": "2027-01-02T22:42+09:00",
+   "updated_short": "01/02 22:42",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-BKK-20270309/BKK-ICN-20270311?adult=1&child=0&infant=0&fareType=rt",
@@ -5148,12 +5148,12 @@
    },
    "search": "인천 icn 방콕 bangkok bkk 태국 동남아 제주항공 7c 2027-03",
    "score": 4.0,
-   "top_score": 22.83,
-   "top_reason": "같은 노선 수집 평균 410,560원보다 3% 저렴"
+   "top_score": 23.12,
+   "top_reason": "같은 노선 수집 평균 411,800원보다 3% 저렴"
   },
   {
-   "id": "mcp-pus-kix-20270601",
-   "origin": "PUS",
+   "id": "mcp-cjj-kix-20270706",
+   "origin": "CJJ",
    "destination_code": "KIX",
    "destination": "오사카",
    "destination_en": "Osaka",
@@ -5161,40 +5161,40 @@
    "region": "japan",
    "airline": "티웨이항공",
    "airline_code": "TW",
-   "depart_date": "2027-06-01",
-   "return_date": "2027-06-03",
+   "depart_date": "2027-07-06",
+   "return_date": "2027-07-08",
    "nights": 2,
    "days": 3,
-   "price_krw": 231200,
+   "price_krw": 233400,
    "direct": true,
    "baggage_included": false,
-   "source": "마이리얼트립 캘린더 · IBK 조건",
-   "card": "IBK",
+   "source": "마이리얼트립 캘린더 · 롯데카드 조건",
+   "card": "롯데카드",
    "is_demo": false,
    "avg_price_krw": null,
-   "is_new": true,
-   "prev_price_krw": null,
-   "price_change_krw": null,
-   "origin_name": "부산",
+   "is_new": false,
+   "prev_price_krw": 233400,
+   "price_change_krw": 0,
+   "origin_name": "청주",
    "region_name": "일본",
-   "month": "2027-06",
+   "month": "2027-07",
    "discount_pct": null,
    "weekend": false,
    "holiday": false,
    "leave_days": 3,
    "airline_color": "#E0362C",
-   "dday": 150,
-   "updated_iso": "2027-01-02T15:10+09:00",
-   "updated_short": "01/02 15:10",
+   "dday": 185,
+   "updated_iso": "2027-01-02T22:45+09:00",
+   "updated_short": "01/02 22:45",
    "links": {
     "flight": {
-     "href": "https://flight.naver.com/flights/international/PUS-KIX-20270601/KIX-PUS-20270603?adult=1&child=0&infant=0&fareType=rt",
+     "href": "https://flight.naver.com/flights/international/CJJ-KIX-20270706/KIX-CJJ-20270708?adult=1&child=0&infant=0&fareType=rt",
      "provider": "naver",
      "provider_name": "네이버 항공권",
      "affiliate": false
     },
     "hotel": {
-     "href": "https://www.trip.com/hotels/list?city=kix&checkin=2027-06-01&checkout=2027-06-03&adults=2",
+     "href": "https://www.trip.com/hotels/list?city=kix&checkin=2027-07-06&checkout=2027-07-08&adults=2",
      "provider": "tripcom",
      "provider_name": "트립닷컴 호텔",
      "affiliate": false
@@ -5209,30 +5209,30 @@
      {
       "name": "네이버 항공권",
       "provider": "naver",
-      "href": "https://flight.naver.com/flights/international/PUS-KIX-20270601/KIX-PUS-20270603?adult=1&child=0&infant=0&fareType=rt",
+      "href": "https://flight.naver.com/flights/international/CJJ-KIX-20270706/KIX-CJJ-20270708?adult=1&child=0&infant=0&fareType=rt",
       "affiliate": false
      },
      {
       "name": "마이리얼트립 항공",
       "provider": "myrealtrip",
-      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=PUS&depctycd=KIX&depctycd=&depctycd=&depctynm=%EB%B6%80%EC%82%B0&depctynm=%EC%98%A4%EC%82%AC%EC%B9%B4&depctynm=&depctynm=&arrctycd=KIX&arrctycd=PUS&arrctycd=&arrctycd=&arrctynm=%EC%98%A4%EC%82%AC%EC%B9%B4&arrctynm=%EB%B6%80%EC%82%B0&arrctynm=&arrctynm=&depdt=20270601&depdt=20270603&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
+      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=CJJ&depctycd=KIX&depctycd=&depctycd=&depctynm=%EC%B2%AD%EC%A3%BC&depctynm=%EC%98%A4%EC%82%AC%EC%B9%B4&depctynm=&depctynm=&arrctycd=KIX&arrctycd=CJJ&arrctycd=&arrctycd=&arrctynm=%EC%98%A4%EC%82%AC%EC%B9%B4&arrctynm=%EC%B2%AD%EC%A3%BC&arrctynm=&arrctynm=&depdt=20270706&depdt=20270708&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
       "affiliate": false
      },
      {
       "name": "트립닷컴",
       "provider": "tripcom",
-      "href": "https://www.trip.com/flights/showfarefirst?dcity=pus&acity=kix&ddate=2027-06-01&rdate=2027-06-03&triptype=rt&class=y&quantity=1",
+      "href": "https://www.trip.com/flights/showfarefirst?dcity=cjj&acity=kix&ddate=2027-07-06&rdate=2027-07-08&triptype=rt&class=y&quantity=1",
       "affiliate": false
      },
      {
       "name": "구글 항공권",
       "provider": "google",
-      "href": "https://www.google.com/travel/flights?q=Flights%20from%20PUS%20to%20KIX%20on%202027-06-01%20through%202027-06-03&hl=ko&curr=KRW",
+      "href": "https://www.google.com/travel/flights?q=Flights%20from%20CJJ%20to%20KIX%20on%202027-07-06%20through%202027-07-08&hl=ko&curr=KRW",
       "affiliate": false
      }
     ]
    },
-   "search": "부산 pus 오사카 osaka kix 일본 일본 티웨이항공 tw 2027-06",
+   "search": "청주 cjj 오사카 osaka kix 일본 일본 티웨이항공 tw 2027-07",
    "score": 4.0,
    "top_score": 28.0,
    "top_reason": "실제 가격·노선 인기도 기준"
@@ -5270,8 +5270,8 @@
    "leave_days": 1,
    "airline_color": "#E0362C",
    "dday": 188,
-   "updated_iso": "2027-01-02T15:12+09:00",
-   "updated_short": "01/02 15:12",
+   "updated_iso": "2027-01-02T22:45+09:00",
+   "updated_short": "01/02 22:45",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/TAE-TPE-20270709/TPE-TAE-20270711?adult=1&child=0&infant=0&fareType=rt",
@@ -5324,7 +5324,7 @@
    "top_reason": "실제 가격·노선 인기도 기준"
   },
   {
-   "id": "mcp-icn-fuk-20270518",
+   "id": "mcp-icn-fuk-20270608",
    "origin": "ICN",
    "destination_code": "FUK",
    "destination": "후쿠오카",
@@ -5333,40 +5333,40 @@
    "region": "japan",
    "airline": "티웨이항공",
    "airline_code": "TW",
-   "depart_date": "2027-05-18",
-   "return_date": "2027-05-20",
+   "depart_date": "2027-06-08",
+   "return_date": "2027-06-10",
    "nights": 2,
    "days": 3,
-   "price_krw": 234500,
+   "price_krw": 239600,
    "direct": true,
    "baggage_included": false,
    "source": "마이리얼트립 캘린더 · IBK 조건",
    "card": "IBK",
    "is_demo": false,
    "avg_price_krw": null,
-   "is_new": false,
-   "prev_price_krw": 238000,
-   "price_change_krw": -3500,
+   "is_new": true,
+   "prev_price_krw": null,
+   "price_change_krw": null,
    "origin_name": "인천",
    "region_name": "일본",
-   "month": "2027-05",
+   "month": "2027-06",
    "discount_pct": null,
    "weekend": false,
    "holiday": false,
    "leave_days": 3,
    "airline_color": "#E0362C",
-   "dday": 136,
-   "updated_iso": "2027-01-02T15:07+09:00",
-   "updated_short": "01/02 15:07",
+   "dday": 157,
+   "updated_iso": "2027-01-02T22:40+09:00",
+   "updated_short": "01/02 22:40",
    "links": {
     "flight": {
-     "href": "https://flight.naver.com/flights/international/ICN-FUK-20270518/FUK-ICN-20270520?adult=1&child=0&infant=0&fareType=rt",
+     "href": "https://flight.naver.com/flights/international/ICN-FUK-20270608/FUK-ICN-20270610?adult=1&child=0&infant=0&fareType=rt",
      "provider": "naver",
      "provider_name": "네이버 항공권",
      "affiliate": false
     },
     "hotel": {
-     "href": "https://www.trip.com/hotels/list?city=fuk&checkin=2027-05-18&checkout=2027-05-20&adults=2",
+     "href": "https://www.trip.com/hotels/list?city=fuk&checkin=2027-06-08&checkout=2027-06-10&adults=2",
      "provider": "tripcom",
      "provider_name": "트립닷컴 호텔",
      "affiliate": false
@@ -5381,30 +5381,30 @@
      {
       "name": "네이버 항공권",
       "provider": "naver",
-      "href": "https://flight.naver.com/flights/international/ICN-FUK-20270518/FUK-ICN-20270520?adult=1&child=0&infant=0&fareType=rt",
+      "href": "https://flight.naver.com/flights/international/ICN-FUK-20270608/FUK-ICN-20270610?adult=1&child=0&infant=0&fareType=rt",
       "affiliate": false
      },
      {
       "name": "마이리얼트립 항공",
       "provider": "myrealtrip",
-      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=FUK&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4&depctynm=&depctynm=&arrctycd=FUK&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270518&depdt=20270520&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
+      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=FUK&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4&depctynm=&depctynm=&arrctycd=FUK&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270608&depdt=20270610&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
       "affiliate": false
      },
      {
       "name": "트립닷컴",
       "provider": "tripcom",
-      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=fuk&ddate=2027-05-18&rdate=2027-05-20&triptype=rt&class=y&quantity=1",
+      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=fuk&ddate=2027-06-08&rdate=2027-06-10&triptype=rt&class=y&quantity=1",
       "affiliate": false
      },
      {
       "name": "구글 항공권",
       "provider": "google",
-      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20FUK%20on%202027-05-18%20through%202027-05-20&hl=ko&curr=KRW",
+      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20FUK%20on%202027-06-08%20through%202027-06-10&hl=ko&curr=KRW",
       "affiliate": false
      }
     ]
    },
-   "search": "인천 icn 후쿠오카 fukuoka fuk 일본 일본 티웨이항공 tw 2027-05",
+   "search": "인천 icn 후쿠오카 fukuoka fuk 일본 일본 티웨이항공 tw 2027-06",
    "score": 4.0,
    "top_score": 27.0,
    "top_reason": "실제 가격·노선 인기도 기준"
@@ -5442,8 +5442,8 @@
    "leave_days": 3,
    "airline_color": "#E6007E",
    "dday": 52,
-   "updated_iso": "2027-01-02T15:08+09:00",
-   "updated_short": "01/02 15:08",
+   "updated_iso": "2027-01-02T22:41+09:00",
+   "updated_short": "01/02 22:41",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/ICN-HKG-20270223/HKG-ICN-20270225?adult=1&child=0&infant=0&fareType=rt",
@@ -5588,22 +5588,22 @@
    "destination_en": "Tokyo",
    "country": "일본",
    "region": "japan",
-   "airline": "진에어",
-   "airline_code": "LJ",
+   "airline": "제주항공",
+   "airline_code": "7C",
    "depart_date": "2027-02-28",
    "return_date": "2027-03-02",
    "nights": 2,
    "days": 3,
-   "price_krw": 354800,
+   "price_krw": 359800,
    "direct": true,
    "baggage_included": false,
-   "source": "마이리얼트립 캘린더 · IBK 조건",
-   "card": "IBK",
+   "source": "마이리얼트립 캘린더 · 롯데카드 조건",
+   "card": "롯데카드",
    "is_demo": false,
    "avg_price_krw": null,
    "is_new": false,
    "prev_price_krw": 354800,
-   "price_change_krw": 0,
+   "price_change_krw": 5000,
    "origin_name": "부산",
    "region_name": "일본",
    "month": "2027-02",
@@ -5611,10 +5611,10 @@
    "weekend": true,
    "holiday": true,
    "leave_days": 1,
-   "airline_color": "#7DB928",
+   "airline_color": "#FF6A00",
    "dday": 57,
-   "updated_iso": "2027-01-02T15:10+09:00",
-   "updated_short": "01/02 15:10",
+   "updated_iso": "2027-01-02T22:43+09:00",
+   "updated_short": "01/02 22:43",
    "links": {
     "flight": {
      "href": "https://flight.naver.com/flights/international/PUS-NRT-20270228/NRT-PUS-20270302?adult=1&child=0&infant=0&fareType=rt",
@@ -5661,9 +5661,9 @@
      }
     ]
    },
-   "search": "부산 pus 도쿄 tokyo nrt 일본 일본 진에어 lj 2027-02",
+   "search": "부산 pus 도쿄 tokyo nrt 일본 일본 제주항공 7c 2027-02",
    "score": 15.0,
-   "top_score": 32.51,
+   "top_score": 32.29,
    "top_reason": "실제 가격·노선 인기도 기준"
   },
   {
@@ -5752,49 +5752,49 @@
    "top_reason": "실제 가격·노선 인기도 기준"
   },
   {
-   "id": "mcp-icn-bkk-20270202",
+   "id": "mcp-icn-bkk-20270404",
    "origin": "ICN",
    "destination_code": "BKK",
    "destination": "방콕",
    "destination_en": "Bangkok",
    "country": "태국",
    "region": "southeast-asia",
-   "airline": "티웨이항공",
-   "airline_code": "TW",
-   "depart_date": "2027-02-02",
-   "return_date": "2027-02-04",
+   "airline": "타이항공",
+   "airline_code": "TG",
+   "depart_date": "2027-04-04",
+   "return_date": "2027-04-06",
    "nights": 2,
    "days": 3,
-   "price_krw": 423520,
+   "price_krw": 426000,
    "direct": true,
    "baggage_included": false,
    "source": "마이리얼트립 캘린더 · IBK 조건",
    "card": "IBK",
    "is_demo": false,
    "avg_price_krw": null,
-   "is_new": false,
-   "prev_price_krw": 423520,
-   "price_change_krw": 0,
+   "is_new": true,
+   "prev_price_krw": null,
+   "price_change_krw": null,
    "origin_name": "인천",
    "region_name": "동남아",
-   "month": "2027-02",
+   "month": "2027-04",
    "discount_pct": null,
-   "weekend": false,
+   "weekend": true,
    "holiday": false,
-   "leave_days": 3,
-   "airline_color": "#E0362C",
-   "dday": 31,
-   "updated_iso": "2027-01-02T15:09+09:00",
-   "updated_short": "01/02 15:09",
+   "leave_days": 2,
+   "airline_color": "#1B6BFF",
+   "dday": 92,
+   "updated_iso": "2027-01-02T22:42+09:00",
+   "updated_short": "01/02 22:42",
    "links": {
     "flight": {
-     "href": "https://flight.naver.com/flights/international/ICN-BKK-20270202/BKK-ICN-20270204?adult=1&child=0&infant=0&fareType=rt",
+     "href": "https://flight.naver.com/flights/international/ICN-BKK-20270404/BKK-ICN-20270406?adult=1&child=0&infant=0&fareType=rt",
      "provider": "naver",
      "provider_name": "네이버 항공권",
      "affiliate": false
     },
     "hotel": {
-     "href": "https://www.trip.com/hotels/list?city=bkk&checkin=2027-02-02&checkout=2027-02-04&adults=2",
+     "href": "https://www.trip.com/hotels/list?city=bkk&checkin=2027-04-04&checkout=2027-04-06&adults=2",
      "provider": "tripcom",
      "provider_name": "트립닷컴 호텔",
      "affiliate": false
@@ -5809,32 +5809,32 @@
      {
       "name": "네이버 항공권",
       "provider": "naver",
-      "href": "https://flight.naver.com/flights/international/ICN-BKK-20270202/BKK-ICN-20270204?adult=1&child=0&infant=0&fareType=rt",
+      "href": "https://flight.naver.com/flights/international/ICN-BKK-20270404/BKK-ICN-20270406?adult=1&child=0&infant=0&fareType=rt",
       "affiliate": false
      },
      {
       "name": "마이리얼트립 항공",
       "provider": "myrealtrip",
-      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=BKK&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%EB%B0%A9%EC%BD%95&depctynm=&depctynm=&arrctycd=BKK&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%EB%B0%A9%EC%BD%95&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270202&depdt=20270204&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
+      "href": "https://flights.myrealtrip.com/air/b2c/AIR/INT/AIRINTSCH0100100010.k1?initform=RT&domintgubun=I&depctycd=ICN&depctycd=BKK&depctycd=&depctycd=&depctynm=%EC%9D%B8%EC%B2%9C&depctynm=%EB%B0%A9%EC%BD%95&depctynm=&depctynm=&arrctycd=BKK&arrctycd=ICN&arrctycd=&arrctycd=&arrctynm=%EB%B0%A9%EC%BD%95&arrctynm=%EC%9D%B8%EC%B2%9C&arrctynm=&arrctynm=&depdt=20270404&depdt=20270406&depdt=&depdt=&opencase=N&opencase=N&opencase=N&openday=&openday=&openday=&depdomintgbn=I&secrchType=FARE&maxprice=&availcount=250&tasktype=B2C&adtcount=1&chdcount=0&infcount=0&cabinclass=Y&nonstop=&freebag=",
       "affiliate": false
      },
      {
       "name": "트립닷컴",
       "provider": "tripcom",
-      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=bkk&ddate=2027-02-02&rdate=2027-02-04&triptype=rt&class=y&quantity=1",
+      "href": "https://www.trip.com/flights/showfarefirst?dcity=icn&acity=bkk&ddate=2027-04-04&rdate=2027-04-06&triptype=rt&class=y&quantity=1",
       "affiliate": false
      },
      {
       "name": "구글 항공권",
       "provider": "google",
-      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20BKK%20on%202027-02-02%20through%202027-02-04&hl=ko&curr=KRW",
+      "href": "https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20BKK%20on%202027-04-04%20through%202027-04-06&hl=ko&curr=KRW",
       "affiliate": false
      }
     ]
    },
-   "search": "인천 icn 방콕 bangkok bkk 태국 동남아 티웨이항공 tw 2027-02",
-   "score": 4.0,
-   "top_score": 18.56,
+   "search": "인천 icn 방콕 bangkok bkk 태국 동남아 타이항공 tg 2027-04",
+   "score": 11.0,
+   "top_score": 24.46,
    "top_reason": "실제 가격·노선 인기도 기준"
   }
  ],
